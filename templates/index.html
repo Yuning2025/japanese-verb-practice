@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日语动词练习</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   Design Tokens
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --bg:            #f5f5f7;
+  --bg-card:       rgba(255,255,255,0.8);
+  --bg-input:      #f0f0f2;
+  --bg-nav:        rgba(245,245,247,0.72);
+  --text:          #1d1d1f;
+  --text-secondary:#86868b;
+  --text-tertiary: #aeaeb2;
+  --accent:        #007AFF;
+  --accent-hover:  #0066d6;
+  --accent-light:  rgba(0,122,255,0.08);
+  --border:        rgba(0,0,0,0.06);
+  --border-strong: rgba(0,0,0,0.1);
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md:     0 4px 20px rgba(0,0,0,0.06);
+  --shadow-lg:     0 8px 40px rgba(0,0,0,0.08);
+  --success:       #34C759;
+  --success-bg:    rgba(52,199,89,0.08);
+  --error:         #FF3B30;
+  --error-bg:      rgba(255,59,48,0.08);
+  --warning:       #FF9500;
+  --warning-bg:    rgba(255,149,0,0.08);
+  --radius:        18px;
+  --radius-sm:     12px;
+  --radius-xs:     8px;
+  --font: -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+}
+[data-theme="dark"] {
+  --bg:            #000000;
+  --bg-card:       rgba(28,28,30,0.8);
+  --bg-input:      #2c2c2e;
+  --bg-nav:        rgba(0,0,0,0.72);
+  --text:          #f5f5f7;
+  --text-secondary:#98989d;
+  --text-tertiary: #6e6e73;
+  --accent:        #0A84FF;
+  --accent-hover:  #409CFF;
+  --accent-light:  rgba(10,132,255,0.12);
+  --border:        rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.12);
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md:     0 4px 20px rgba(0,0,0,0.35);
+  --shadow-lg:     0 8px 40px rgba(0,0,0,0.5);
+  --success-bg:    rgba(52,199,89,0.1);
+  --error-bg:      rgba(255,59,48,0.1);
+  --warning-bg:    rgba(255,149,0,0.1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-family:var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s}
+
+/* ═══════════════════════════════════════════════════════════
+   Navigation (frosted)
+   ═══════════════════════════════════════════════════════════ */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg-nav);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.nav-inner{
+  max-width:1060px;margin:0 auto;display:flex;align-items:center;
+  gap:16px;height:52px;
+}
+.nav-logo{
+  font-size:18px;font-weight:700;letter-spacing:-.02em;
+  color:var(--text);text-decoration:none;
+}
+.nav-spacer{flex:1}
+.nav-text{font-size:13px;color:var(--text-secondary)}
+.nav-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+.nav-dot.on{background:var(--success)}
+.nav-dot.off{background:var(--warning)}
+.nav-btn{
+  padding:6px 14px;font-size:13px;font-weight:500;font-family:var(--font);
+  border-radius:100px;border:1px solid var(--border);
+  background:var(--bg-card);color:var(--text);
+  cursor:pointer;transition:all .2s;
+  white-space:nowrap;
+}
+.nav-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.theme-btn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
+  background:var(--bg-card);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;
+}
+.theme-btn:hover{transform:scale(1.06)}
+
+/* ═══════════════════════════════════════════════════════════
+   Container
+   ═══════════════════════════════════════════════════════════ */
+.wrap{max-width:1060px;margin:0 auto;padding:28px 24px 60px;display:flex;gap:24px;align-items:flex-start}
+.main-col{flex:1;min-width:0}
+
+/* ═══════════════════════════════════════════════════════════
+   Bulletin Board（黑板报）
+   ═══════════════════════════════════════════════════════════ */
+.bulletin{
+  width:272px;flex-shrink:0;position:sticky;top:76px;
+  background:linear-gradient(135deg,#2a3a2a 0%,#1e2e1e 100%);
+  border:5px solid #8B7355;border-radius:6px;
+  box-shadow:2px 3px 10px rgba(0,0,0,.18),inset 0 0 30px rgba(0,0,0,.15);
+  padding:18px;color:#d4d4b8;font-family:var(--font);
+}
+.bulletin-title{
+  font-size:14px;font-weight:700;color:#e8d898;
+  letter-spacing:.06em;margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;
+  border-bottom:1.5px dashed rgba(255,255,255,.12);padding-bottom:8px;
+}
+.bulletin textarea{
+  width:100%;height:260px;background:transparent;border:none;
+  color:#d4d4b8;font-size:13px;font-family:var(--font);
+  line-height:1.7;resize:vertical;outline:none;padding:0;
+  caret-color:#e8d898;
+}
+.bulletin textarea::placeholder{color:rgba(255,255,255,.15)}
+.bulletin textarea:focus{outline:none}
+.bulletin-actions{
+  display:flex;justify-content:flex-end;gap:8px;margin-top:10px;
+  border-top:1.5px dashed rgba(255,255,255,.12);padding-top:10px;
+}
+.btn-chalk{
+  padding:6px 16px;font-size:12px;font-weight:600;font-family:var(--font);
+  border-radius:100px;border:1.5px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.06);color:#d4d4b8;
+  cursor:pointer;transition:all .2s;
+}
+.btn-chalk:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+.btn-chalk.primary{background:rgba(232,216,152,.18);border-color:rgba(232,216,152,.3);color:#e8d898}
+.btn-chalk.primary:hover{background:rgba(232,216,152,.28)}
+.bulletin-saved{font-size:11px;color:rgba(255,255,255,.3);text-align:right;margin-top:4px;display:none}
+.bulletin-saved.show{display:block}
+
+@media(max-width:800px){.wrap{flex-direction:column}.bulletin{width:100%;position:static}}
+
+/* ═══════════════════════════════════════════════════════════
+   Modal (frosted)
+   ═══════════════════════════════════════════════════════════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:99;
+  background:rgba(0,0,0,.35);align-items:center;justify-content:center;
+}
+.modal-overlay.show{display:flex}
+.modal{
+  width:90%;max-width:440px;background:var(--bg-card);
+  backdrop-filter:saturate(180%) blur(30px);
+  -webkit-backdrop-filter:saturate(180%) blur(30px);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:32px;box-shadow:var(--shadow-lg);
+  animation:pop .3s cubic-bezier(.22,.61,.36,1);
+}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
+.modal h3{font-size:20px;font-weight:700;margin-bottom:6px;letter-spacing:-.02em}
+.modal .hint{font-size:13px;color:var(--text-secondary);margin-bottom:20px;line-height:1.5}
+.modal .hint a{color:var(--accent);text-decoration:none}
+.modal input{
+  width:100%;padding:13px 16px;font-size:15px;font-family:var(--font);
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text);outline:none;margin-bottom:14px;
+  transition:border .2s;
+}
+.modal input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-light)}
+.modal-msg{padding:10px 14px;border-radius:var(--radius-xs);font-size:13px;margin-bottom:12px;display:none}
+.modal-msg.error{display:block;background:var(--error-bg);color:var(--error)}
+.modal-msg.success{display:block;background:var(--success-bg);color:var(--success)}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end}
+.modal-btns button{
+  padding:10px 22px;font-size:14px;font-weight:600;font-family:var(--font);
+  border-radius:100px;cursor:pointer;transition:all .2s;border:none;
+}
+.modal-btns .btn-cancel{background:var(--bg-input);color:var(--text)}
+.modal-btns .btn-save{background:var(--accent);color:#fff}
+.modal-btns .btn-save:hover{background:var(--accent-hover)}
+
+/* ═══════════════════════════════════════════════════════════
+   Alerts
+   ═══════════════════════════════════════════════════════════ */
+.alert{
+  padding:14px 20px;border-radius:var(--radius-sm);font-size:14px;
+  margin-bottom:20px;display:none;line-height:1.5;
+}
+.alert.warn{display:block;background:var(--warning-bg);color:var(--warning)}
+.alert.error{display:block;background:var(--error-bg);color:var(--error)}
+
+/* ═══════════════════════════════════════════════════════════
+   Tabs
+   ═══════════════════════════════════════════════════════════ */
+.tabs-bar{display:flex;gap:8px;margin-bottom:28px}
+.tab-btn{
+  flex:1;padding:14px;text-align:center;font-size:15px;font-weight:600;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;color:var(--text-secondary);
+  transition:all .2s;font-family:var(--font);
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{
+  color:var(--text);border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent);
+}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ═══════════════════════════════════════════════════════════
+   Empty / Start
+   ═══════════════════════════════════════════════════════════ */
+.empty{
+  text-align:center;padding:60px 20px;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+.empty p{font-size:16px;margin-bottom:8px}
+.empty .dim{font-size:13px;color:var(--text-secondary)}
+.empty .btn-start{
+  margin-top:24px;padding:14px 36px;font-size:17px;font-weight:600;
+  font-family:var(--font);border:none;border-radius:100px;
+  background:var(--accent);color:#fff;cursor:pointer;transition:all .2s;
+}
+.empty .btn-start:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.empty .btn-start:active{transform:scale(.97)}
+
+/* ═══════════════════════════════════════════════════════════
+   Cards
+   ═══════════════════════════════════════════════════════════ */
+.card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Rule Cheatsheet (分类口诀面板)
+   ═══════════════════════════════════════════════════════════ */
+.rule-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);margin-bottom:20px;overflow:hidden;
+  transition:border .2s;
+}
+.rule-header{
+  display:flex;align-items:center;gap:10px;padding:14px 20px;
+  cursor:pointer;user-select:none;transition:background .15s;
+}
+.rule-header:hover{background:var(--accent-light)}
+.rule-header .rh-icon{
+  font-size:18px;transition:transform .25s;flex-shrink:0;
+}
+.rule-card.open .rh-icon{transform:rotate(90deg)}
+.rule-header .rh-title{
+  font-size:14px;font-weight:600;color:var(--text);
+}
+.rule-header .rh-hint{
+  font-size:12px;color:var(--text-tertiary);margin-left:auto;
+}
+.rule-body{
+  display:none;padding:0 20px 18px;border-top:1px solid var(--border);
+}
+.rule-card.open .rule-body{display:block}
+.rule-step{
+  display:flex;gap:10px;align-items:flex-start;padding:8px 0;
+  border-bottom:1px solid var(--border);font-size:13px;line-height:1.5;
+}
+.rule-step:last-child{border-bottom:none}
+.rule-step .rs-num{
+  width:22px;height:22px;border-radius:50%;background:var(--accent);
+  color:#fff;font-size:12px;font-weight:700;display:flex;
+  align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.rule-step .rs-text{color:var(--text)}
+.rule-step .rs-text code{
+  background:var(--bg-input);padding:2px 6px;border-radius:4px;
+  font-size:12px;color:var(--accent);
+}
+.rule-divider{
+  margin:10px 0;font-size:12px;font-weight:700;color:var(--text-secondary);
+  letter-spacing:.05em;padding-top:4px;
+}
+.rule-mnemonic{
+  background:var(--warning-bg);border-radius:var(--radius-xs);
+  padding:12px 16px;margin-top:10px;font-size:13px;line-height:1.6;
+  color:var(--text);
+}
+.rule-mnemonic .rm-label{
+  font-size:11px;font-weight:700;color:var(--warning);
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;
+}
+.rule-mnemonic .rm-verbs{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;
+}
+.rule-mnemonic .rm-tag{
+  padding:3px 10px;border-radius:100px;font-size:12px;
+  background:var(--bg-card);border:1px solid var(--border);
+  color:var(--text);
+}
+.rule-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:6px;margin-top:8px;
+}
+.rule-grid .rg-item{
+  font-size:12px;padding:4px 10px;background:var(--bg-input);
+  border-radius:6px;color:var(--text-secondary);
+}
+.rule-grid .rg-item strong{color:var(--text)}
+
+/* ═══════════════════════════════════════════════════════════
+   Classification Grid
+   ═══════════════════════════════════════════════════════════ */
+.verbs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.vc{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:18px;transition:border .2s,background .2s;
+}
+.vc .vt{font-size:18px;font-weight:600;margin-bottom:2px}
+.vc .vr{font-size:13px;color:var(--text-secondary)}
+.vc .vm{font-size:12px;color:var(--accent);margin-bottom:10px}
+.vc select{
+  width:100%;padding:9px 12px;font-size:14px;font-family:var(--font);
+  background:var(--bg-input);border:1px solid var(--border);
+  border-radius:var(--radius-xs);color:var(--text);outline:none;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+.vc select:focus{border-color:var(--accent)}
+.vc.correct{border-color:var(--success);background:var(--success-bg)}
+.vc.wrong{border-color:var(--error);background:var(--error-bg)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;margin-top:8px}
+.badge.ok{background:rgba(52,199,89,.15);color:var(--success)}
+.badge.err{background:rgba(255,59,48,.15);color:var(--error)}
+.correction{font-size:12px;color:var(--error);margin-top:8px;padding:10px 12px;background:var(--error-bg);border-radius:var(--radius-xs);line-height:1.5}
+
+/* ═══════════════════════════════════════════════════════════
+   Conjugation Blocks
+   ═══════════════════════════════════════════════════════════ */
+.cjb{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px;margin-bottom:16px;
+}
+.cjb-header{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);
+}
+.cjb-verb{font-size:20px;font-weight:700;color:var(--text)}
+.cjb-reading{font-size:13px;color:var(--text-secondary)}
+.cjb-type{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--accent-light);color:var(--accent)}
+.cjb-meaning{font-size:12px;color:var(--text-secondary);margin-left:auto}
+.cjb-forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.fg{display:flex;flex-direction:column}
+.fg label{font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.02em}
+.fg input{
+  padding:9px 12px;font-size:14px;font-family:var(--font);
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--radius-xs);color:var(--text);outline:none;
+  transition:border .2s;
+}
+.fg input:focus{border-color:var(--accent)}
+.fg .f-ok{color:var(--success);font-size:11px;margin-top:2px}
+.fg .f-err{color:var(--error);font-size:11px;margin-top:2px}
+.fg .f-fix{font-size:11px;color:var(--error);margin-top:3px;padding:5px 8px;background:var(--error-bg);border-radius:var(--radius-xs)}
+
+/* ═══════════════════════════════════════════════════════════
+   Summary
+   ═══════════════════════════════════════════════════════════ */
+.summary{
+  background:var(--bg-card);border:2px solid var(--accent);
+  border-radius:var(--radius);padding:36px;margin-bottom:24px;text-align:center;
+}
+.summary .score{
+  font-size:56px;font-weight:800;letter-spacing:-.03em;color:var(--accent);
+}
+.summary .detail{font-size:15px;color:var(--text-secondary);margin:6px 0}
+.summary .comment{font-size:14px;color:var(--text);margin-top:10px;line-height:1.6}
+
+/* ═══════════════════════════════════════════════════════════
+   Buttons (shared)
+   ═══════════════════════════════════════════════════════════ */
+.btn{
+  padding:13px 32px;font-size:16px;font-weight:600;font-family:var(--font);
+  border:none;border-radius:100px;cursor:pointer;transition:all .2s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;transform:none}
+.btn-ghost{
+  background:var(--bg-card);color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+
+/* ═══════════════════════════════════════════════════════════
+   Loading
+   ═══════════════════════════════════════════════════════════ */
+.loading{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:48px 20px;color:var(--text-secondary);font-size:15px;
+}
+.spinner{
+  width:22px;height:22px;border:2.5px solid var(--border);
+  border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── 太极句型 ── */
+.tj-stage{text-align:center;font-size:13px;color:var(--text-tertiary);margin-bottom:22px;height:18px;transition:opacity .3s}
+.tj-container{position:relative;width:100%;max-width:520px;height:520px;margin:0 auto}
+.tj-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;cursor:pointer;z-index:10;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.tj-center.pulse{animation:tjPulse 3s ease-in-out infinite}
+@keyframes tjPulse{0%,100%{filter:drop-shadow(0 0 4px rgba(0,0,0,.05))}50%{filter:drop-shadow(0 0 18px rgba(0,0,0,.1))}}
+.tj-center.small{transform:translate(-50%,-50%) scale(.55)}
+.tj-taiji-svg{width:100%;height:100%}
+.tj-node{position:absolute;text-align:center;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .35s;opacity:0;transform:scale(0) translate(-50%,-50%);pointer-events:none;z-index:5}
+.tj-node.show{opacity:1;transform:scale(1) translate(-50%,-50%);pointer-events:auto}
+.tj-nc{width:58px;height:58px;border-radius:50%;background:var(--bg-card);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm);margin:0 auto}
+.tj-nc:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.tj-nc.active{border-color:var(--accent);background:var(--accent-light)}
+.tj-nl{font-size:11px;font-weight:600;color:var(--text-secondary);margin-top:4px;white-space:nowrap;line-height:1.2}
+.tj-nl sub{display:block;font-size:9px;color:var(--text-tertiary);font-weight:400}
+.tj-sixiang .tj-nc{width:72px;height:72px;font-size:34px}
+.tj-sixiang .tj-nl{font-size:12px}
+.tj-sixiang .tj-nl sub{font-size:10px}
+.tj-bagua .tj-nc{width:64px;height:64px;font-size:28px}
+.tj-bagua .tj-nl{font-size:10px}
+.tj-bagua .tj-nl sub{font-size:9px}
+.tj-detail{margin-top:20px;text-align:center;display:none}
+.tj-detail.show{display:block;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tj-detail-card{display:inline-block;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 28px;box-shadow:var(--shadow-sm);max-width:440px;text-align:left;width:100%}
+.tj-detail-card .tdc-trigram{font-size:32px;margin-bottom:0;line-height:1;opacity:.5}
+.tj-detail-card .tdc-label{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:6px}
+.tj-detail-card .tdc-pattern{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.tj-detail-card .tdc-example{font-size:15px;color:var(--text-secondary);margin-bottom:12px;line-height:1.5}
+.tj-detail-card .tdc-note{font-size:12px;color:var(--text-tertiary);line-height:1.6;border-top:1px solid var(--border);padding-top:10px}
+.tj-breadcrumb{text-align:center;font-size:13px;color:var(--text-secondary);margin:8px 0 16px;display:none}
+.tj-breadcrumb.show{display:block}
+.tj-breadcrumb span{color:var(--accent);cursor:pointer;font-weight:600}
+.tj-breadcrumb span:hover{text-decoration:underline}
+.tj-reset{text-align:center;margin-top:10px;display:none}
+.tj-reset.show{display:block}
+.tj-reset button{padding:5px 16px;font-size:12px;font-family:var(--font);border-radius:100px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:all .2s}
+.tj-reset button:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:560px){.tj-container{height:400px}.tj-center{width:96px;height:96px}.tj-sixiang .tj-nc{width:62px;height:62px;font-size:28px}.tj-bagua .tj-nc{width:54px;height:54px;font-size:24px}}
+
+/* ═══════════════════════════════════════════════════════════
+   History
+   ═══════════════════════════════════════════════════════════ */
+.hist-toggle{margin-top:32px}
+.hist-panel{display:none;margin-top:12px}
+.hist-panel.show{display:block}
+.hist-item{
+  display:flex;align-items:center;gap:14px;padding:12px 16px;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-xs);margin-bottom:6px;font-size:13px;
+}
+.hist-item .ht{font-weight:600;min-width:60px}
+.hist-item .hs{color:var(--accent);font-weight:700}
+.hist-item .hm{margin-left:auto;color:var(--text-tertiary);font-size:11px}
+
+/* ═══════════════════════════════════════════════════════════
+   Error Book & Memory Curve
+   ═══════════════════════════════════════════════════════════ */
+.eb-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.eb-pills{display:flex;gap:6px}
+.eb-pill{
+  padding:5px 14px;font-size:12px;font-weight:600;border-radius:100px;
+  border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);
+  cursor:pointer;transition:all .2s;
+}
+.eb-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.eb-pill.danger{color:var(--error);border-color:rgba(255,59,48,.2)}
+.eb-pill.danger:hover{background:var(--error-bg)}
+
+.mem-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.mem-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:14px;text-align:center;transition:border .2s;
+}
+.mem-card.highlight{border-color:var(--accent)}
+.mem-card .mc-num{font-size:28px;font-weight:800;color:var(--accent)}
+.mem-card .mc-label{font-size:11px;color:var(--text-secondary);margin-top:2px}
+
+.eb-list{margin-bottom:20px}
+.eb-item{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);margin-bottom:6px;font-size:14px;
+  flex-wrap:wrap;transition:border .2s;
+}
+.eb-item .ei-verb{font-weight:700;min-width:50px}
+.eb-item .ei-reading{font-size:12px;color:var(--text-secondary)}
+.eb-item .ei-type{font-size:11px;padding:2px 8px;border-radius:100px;background:var(--accent-light);color:var(--accent)}
+.eb-item .ei-wrong{font-size:12px;color:var(--error)}
+.eb-item .ei-correct{font-size:12px;color:var(--success)}
+.eb-item .ei-stage{font-size:11px;color:var(--text-tertiary);margin-left:auto}
+.eb-item{cursor:pointer}
+.eb-item .ei-del{
+  font-size:11px;color:var(--error);cursor:pointer;padding:3px 8px;
+  border-radius:100px;border:1px solid transparent;transition:all .2s;
+}
+.eb-item .ei-del:hover{background:var(--error-bg);border-color:rgba(255,59,48,.2)}
+.eb-detail{
+  display:none;margin-top:8px;padding:10px 14px;
+  background:var(--bg-input);border-radius:var(--radius-xs);
+  font-size:12px;color:var(--text-secondary);line-height:1.5;
+  width:100%;
+}
+.eb-item.expanded .eb-detail{display:block}
+
+.eb-review-area{margin-top:20px}
+.eb-review-area .vc select{width:100%}
+
+/* ═══════════════════════════════════════════════════════════
+   Slide Card (Classification)
+   ═══════════════════════════════════════════════════════════ */
+.slide-container{
+  position:relative;overflow:hidden;min-height:280px;
+  margin-bottom:20px;
+}
+.slide-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:32px 28px;
+  text-align:center;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .35s;
+}
+.slide-card.anim-out{transform:translateX(-30%);opacity:0}
+.slide-card.anim-in{animation:slideIn .35s cubic-bezier(.4,0,.2,1)}
+@keyframes slideIn{from{transform:translateX(30%);opacity:0}to{transform:translateX(0);opacity:1}}
+.slide-card .sc-num{font-size:12px;color:var(--text-tertiary);margin-bottom:8px}
+.slide-card .sc-verb{font-size:40px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.slide-card .sc-reading{font-size:18px;color:var(--text-secondary);margin-bottom:4px}
+.slide-card .sc-meaning{font-size:14px;color:var(--accent);margin-bottom:20px}
+.slide-card select{
+  width:100%;max-width:320px;margin:0 auto;padding:13px 16px;font-size:16px;
+  font-family:var(--font);background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text);outline:none;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;
+}
+.slide-card select:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-light)}
+
+.progress-wrap{margin-bottom:16px}
+.progress-bar{
+  height:4px;background:var(--border);border-radius:2px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:var(--accent);border-radius:2px;
+  transition:width .3s cubic-bezier(.4,0,.2,1);
+}
+.progress-text{font-size:12px;color:var(--text-tertiary);text-align:center;margin-top:6px}
+
+.slide-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px}
+.slide-nav button{
+  padding:10px 22px;font-size:14px;font-weight:600;font-family:var(--font);
+  border-radius:100px;border:1px solid var(--border);
+  background:var(--bg-card);color:var(--text);cursor:pointer;
+  transition:all .2s;
+}
+.slide-nav button:hover{border-color:var(--accent);background:var(--accent-light)}
+.slide-nav button:disabled{opacity:.3;cursor:default}
+.slide-nav .sn-count{font-size:14px;font-weight:600;color:var(--text-secondary);min-width:50px;text-align:center}
+
+@media(max-width:640px){
+  .slide-card{padding:24px 18px}
+  .slide-card .sc-verb{font-size:32px}
+}
+
+/* GitHub-style contribution grid */
+:root{
+  --gh-0:#ebedf0;--gh-1:#9be9a8;--gh-2:#40c463;--gh-3:#30a14e;--gh-4:#216e39;
+}
+[data-theme="dark"]{
+  --gh-0:rgba(255,255,255,0.04);--gh-1:#0e4429;--gh-2:#006d32;--gh-3:#26a641;--gh-4:#39d353;
+}
+.gh-wrap{position:relative;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gh-inner{display:flex}
+.gh-weeks{display:flex;flex-direction:column;gap:3px;margin-right:4px;padding-top:18px}
+.gh-weeks span{font-size:10px;color:var(--text-tertiary);height:13px;line-height:13px}
+.gh-grid-wrap{position:relative}
+.gh-months{display:flex;height:18px;margin-bottom:4px;position:relative}
+.gh-months span{font-size:10px;color:var(--text-tertiary);position:absolute}
+.gh-grid{
+  display:grid;grid-template-rows:repeat(7,13px);
+  grid-auto-flow:column;grid-auto-columns:13px;gap:3px;
+}
+.gh-cell{
+  width:13px;height:13px;border-radius:2px;outline:none;
+  transition:outline .1s;
+}
+.gh-cell:hover{outline:2px solid var(--accent);outline-offset:-1px}
+.gh-cell[data-level="0"]{background:var(--gh-0)}
+.gh-cell[data-level="1"]{background:var(--gh-1)}
+.gh-cell[data-level="2"]{background:var(--gh-2)}
+.gh-cell[data-level="3"]{background:var(--gh-3)}
+.gh-cell[data-level="4"]{background:var(--gh-4)}
+.gh-legend{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:10px;color:var(--text-tertiary);justify-content:flex-end}
+.gh-legend .gh-cell{cursor:default}
+
+/* ═══════════════════════════════════════════════════════════
+   Table Fill
+   ═══════════════════════════════════════════════════════════ */
+.tb-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+.tb-table th,.tb-table td{
+  border:1px solid var(--border);padding:10px 12px;text-align:center;
+  vertical-align:middle;min-width:90px;
+}
+.tb-table th{background:var(--bg-input);font-weight:700;font-size:12px;color:var(--text-secondary)}
+.tb-table td.rl{background:var(--bg-input);font-weight:600;font-size:12px;color:var(--text-secondary);text-align:left;white-space:nowrap}
+.tb-table td input{
+  width:100%;padding:7px 10px;font-size:13px;font-family:var(--font);
+  background:var(--bg-card);border:1.5px solid var(--accent);border-radius:6px;
+  color:var(--text);outline:none;text-align:center;min-width:80px;
+}
+.tb-table td input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+.tb-table td.fill-ok input{border-color:var(--success);background:rgba(52,199,89,.06)}
+.tb-table td.fill-err input{border-color:var(--error);background:rgba(255,59,48,.06)}
+.tb-table td .fill-fix{font-size:10px;color:var(--error);margin-top:2px}
+
+/* ═══════════════════════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:640px){
+  .nav-inner{gap:10px;height:48px}
+  .nav-logo{font-size:16px}
+  .verbs-grid{grid-template-columns:1fr}
+  .cjb-forms{grid-template-columns:1fr 1fr}
+  .wrap{padding:16px 16px 40px}
+  .summary .score{font-size:44px}
+  .modal{padding:24px}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Footer
+   ═══════════════════════════════════════════════════════════ */
+.footer{
+  text-align:center;padding:24px 20px;font-size:13px;
+  color:var(--text-tertiary);border-top:1px solid var(--border);
+  margin-top:40px;letter-spacing:.03em;
+}
+.footer strong{color:var(--text-secondary)}
+
+/* ═══════════════════════════════════════════════════════════
+   Lucide Icons
+   ═══════════════════════════════════════════════════════════ */
+.lucide{width:1.2em;height:1.2em;vertical-align:-.2em;stroke-width:2}
+.lucide-sm{width:1em;height:1em;vertical-align:-.15em}
+.lucide-lg{width:1.5em;height:1.5em;vertical-align:-.3em}
+i[data-lucide]{display:inline-flex;align-items:center}
+i[data-lucide].lucide-ok{color:var(--success)}
+i[data-lucide].lucide-err{color:var(--error)}
+i[data-lucide].lucide-warn{color:var(--warning)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     Navigation
+     ═══════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">日本語動詞練習</span>
+    <span class="nav-spacer"></span>
+    <span class="nav-text" id="nUser">—</span>
+    <span class="nav-text" id="nStatus">
+      <span class="nav-dot off" id="nDot"></span><span id="nStxt">未配置</span>
+    </span>
+    <button class="nav-btn" onclick="openSettings()">设置 API</button>
+    <button class="nav-btn" onclick="doLogout()">退出</button>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn"><i data-lucide="sun"></i></button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     Settings Modal
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h3>DeepSeek API</h3>
+    <p class="hint">输入你的 API Key（以 <code>sk-</code> 开头）。<br><a href="https://platform.deepseek.com/api_keys" target="_blank">前往获取 →</a></p>
+    <input type="password" id="apiKeyInput" placeholder="sk-xxxxxxxxxxxxxxxx">
+    <div class="modal-msg error" id="modalErr"></div>
+    <div class="modal-msg success" id="modalOk"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeSettings()">取消</button>
+      <button class="btn-save" onclick="saveApiKey()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     Content
+     ═══════════════════════════════════════════════════════ -->
+<div class="wrap"><div class="main-col">
+
+
+  <div class="alert warn" id="alertNoKey">请先点击导航栏「设置 API」配置你的 DeepSeek API Key。</div>
+  <div class="alert error" id="alertErr"></div>
+
+  <!-- Tabs -->
+  <div class="tabs-bar">
+    <button class="tab-btn active" onclick="switchTab('cls')" id="tCls"><i data-lucide="list-checks" class="lucide-sm"></i> 动词分类判断</button>
+    <button class="tab-btn" onclick="switchTab('cj')" id="tCj"><i data-lucide="pencil" class="lucide-sm"></i> 动词变化练习</button>
+    <button class="tab-btn" onclick="switchTab('eb')" id="tEb"><i data-lucide="book-open" class="lucide-sm"></i> 错题复习</button>
+    <button class="tab-btn" onclick="switchTab('tb')" id="tTb"><i data-lucide="table" class="lucide-sm"></i> 填表背诵</button>
+    <button class="tab-btn" onclick="switchTab('tj')" id="tTj">☯ 太极句型</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       Classification
+       ═══════════════════════════════════════════════════ -->
+  <div class="tab-panel active" id="panelCls">
+
+    <!-- 分类口诀面板 -->
+    <div class="rule-card" id="ruleCard">
+      <div class="rule-header" onclick="toggleRuleCard()">
+        <span class="rh-icon"><i data-lucide="chevron-right"></i></span>
+        <span class="rh-title"><i data-lucide="book-open" class="lucide-sm"></i> 动词分类速查口诀</span>
+        <span class="rh-hint">点击展开</span>
+      </div>
+      <div class="rule-body">
+
+        <div class="rule-step">
+          <span class="rs-num">1</span>
+          <span class="rs-text">不是 <code>る</code> 结尾的动词 → 全部是<strong>五段动词</strong><br>例：<code>書く</code> <code>話す</code> <code>読む</code> <code>飛ぶ</code></span>
+        </div>
+
+        <div class="rule-step">
+          <span class="rs-num">2</span>
+          <span class="rs-text"><code>る</code> 结尾时，看 <code>る</code> 前面一个假名属于哪一段：</span>
+        </div>
+
+        <div class="rule-grid">
+          <div class="rg-item"><strong>い段 + る</strong> → 上一段动词<br>例：見る、起きる</div>
+          <div class="rg-item"><strong>え段 + る</strong> → 下一段动词<br>例：食べる、寝る</div>
+          <div class="rg-item"><strong>あ段 + る</strong> → 五段动词<br>例：分かる、終わる</div>
+          <div class="rg-item"><strong>う段 + る</strong> → 五段动词<br>例：作る、送る</div>
+          <div class="rg-item"><strong>お段 + る</strong> → 五段动词<br>例：登る、籠る</div>
+        </div>
+
+        <div class="rule-step">
+          <span class="rs-num">3</span>
+          <span class="rs-text"><code>する</code> / <code>汉字+する</code> → <strong>サ变动词</strong>　|　<code>来る</code> → <strong>カ变动词</strong></span>
+        </div>
+
+        <div class="rule-divider"><i data-lucide="grid-3x3" class="lucide-sm"></i> 五十音图段位速查</div>
+        <div class="rule-grid">
+          <div class="rg-item"><strong>あ段</strong>：あ か さ た な は ま や ら わ</div>
+          <div class="rg-item"><strong>い段</strong>：い き し ち に ひ み り</div>
+          <div class="rg-item"><strong>う段</strong>：う く す つ ぬ ふ む ゆ る</div>
+          <div class="rg-item"><strong>え段</strong>：え け せ て ね へ め れ</div>
+          <div class="rg-item"><strong>お段</strong>：お こ そ と の ほ も よ ろ を</div>
+        </div>
+
+        <div class="rule-divider" style="color:var(--warning)"><i data-lucide="alert-triangle" class="lucide-sm lucide-warn"></i> 特殊五段动词（例外）</div>
+        <div class="rule-mnemonic">
+          <div class="rm-label"><i data-lucide="lightbulb" class="lucide-sm"></i> 口诀</div>
+          <div style="font-size:15px;font-weight:700;letter-spacing:.04em;margin:6px 0;">「跑步回家进入滑倒知道要切水果」</div>
+          <div class="rm-verbs">
+            <span class="rm-tag">走る（はしる）</span>
+            <span class="rm-tag">帰る（かえる）</span>
+            <span class="rm-tag">入る（はいる）</span>
+            <span class="rm-tag">滑る（すべる）</span>
+            <span class="rm-tag">知る（しる）</span>
+            <span class="rm-tag">要る（いる）</span>
+            <span class="rm-tag">切る（きる）</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-tertiary);margin-top:6px;">这些动词以 <code>る</code> 结尾，看起来像上一段/下一段，但实际是<strong>五段动词</strong></div>
+        </div>
+
+        <div class="rule-divider" style="color:var(--warning)"><i data-lucide="alert-triangle" class="lucide-sm lucide-warn"></i> 否定形例外</div>
+
+        <div class="rule-step">
+          <span class="rs-num">!</span>
+          <span class="rs-text"><code>ある</code>（有る·五段）的否定形不是「あらない」，而是 <strong><code>ない</code></strong></span>
+        </div>
+        <div class="rule-step">
+          <span class="rs-num">!</span>
+          <span class="rs-text"><strong>う音结尾的五段动词</strong>，否定形用 <code>わ</code> 不用 <code>あ</code><br>
+          例：<code>言う</code> → <strong>言わない</strong>（不是 いあない）　<code>買う</code> → <strong>買わない</strong></span>
+        </div>
+
+        <div class="rule-divider" style="color:var(--warning)"><i data-lucide="alert-triangle" class="lucide-sm lucide-warn"></i> ます形例外（五段特殊敬语动词）</div>
+        <div class="rule-mnemonic">
+          <div class="rm-label"><i data-lucide="lightbulb" class="lucide-sm"></i> 口诀</div>
+          <div style="font-size:13px;font-weight:700;line-height:1.6;margin:6px 0;">五个敬语动词虽是五段，但 ます 形用「<strong>い</strong>」不用「<strong>り</strong>」</div>
+          <div class="rm-verbs">
+            <span class="rm-tag">ござる → ございます（ある的谦逊语·有）</span>
+            <span class="rm-tag">なさる → なさいます（する的尊敬语·做）</span>
+            <span class="rm-tag">くださる → くださいます（くれる的尊敬语·给）</span>
+            <span class="rm-tag">おっしゃる → おっしゃいます（言う的尊敬语·说）</span>
+            <span class="rm-tag">いらっしゃる → いらっしゃいます（いる/行く/来る的尊敬语·在/去/来）</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-tertiary);margin-top:6px;">正常五段「る」→ ます形是「り＋ます」（如 走る→走ります），但上述五个词例外地用「い＋ます」</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="clsStart" class="empty">
+      <p>每次 <strong>30 个动词</strong>，判断每个的类型</p>
+      <p class="dim">五段 · 上一段 · 下一段 · カ变 · サ变</p>
+      <button class="btn-start" onclick="startCls()">开始练习</button>
+    </div>
+    <div id="clsLoad" class="loading" style="display:none"><div class="spinner"></div>AI 生成题目中…</div>
+    <div id="clsEx" style="display:none">
+      <div class="slide-container" id="clsSlideContainer">
+        <div class="slide-card" id="clsCard"></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="clsProgressFill" style="width:0%"></div></div>
+        <div class="progress-text" id="clsProgressText">0 / 30</div>
+      </div>
+      <div class="slide-nav">
+        <button onclick="prevClsCard()" id="clsPrevBtn" disabled>← 上一题</button>
+        <span class="sn-count" id="clsCounter">1 / 30</span>
+        <button onclick="nextClsCard()" id="clsNextBtn">下一题 →</button>
+      </div>
+      <div style="text-align:center">
+        <button class="btn btn-primary" onclick="submitCls()" id="clsSubmit"><i data-lucide="clipboard-check" class="lucide-sm"></i> 交卷</button>
+      </div>
+      <div id="clsResults"></div>
+    </div>
+    <div id="clsCheck" class="loading" style="display:none"><div class="spinner"></div>AI 批改中…</div>
+    <div id="clsAgain" style="display:none;text-align:center;margin-top:20px">
+      <button class="btn btn-ghost" onclick="restartCls()">再来一组</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       Conjugation
+       ═══════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="panelCj">
+    <div id="cjStart" class="empty">
+      <p>每次 <strong>10 个动词</strong>，填写各项变形</p>
+      <p class="dim">ない形 · ます形 · 命令形 · ば形 · う/よう形 · て形 · た形</p>
+      <button class="btn-start" onclick="startCj()">开始练习</button>
+    </div>
+    <div id="cjLoad" class="loading" style="display:none"><div class="spinner"></div>AI 生成题目中…</div>
+    <div id="cjEx" style="display:none">
+      <div id="cjBlocks"></div>
+      <div style="text-align:center;margin-top:28px">
+        <button class="btn btn-primary" onclick="submitCj()" id="cjSubmit"><i data-lucide="clipboard-check" class="lucide-sm"></i> 交卷</button>
+      </div>
+    </div>
+    <div id="cjCheck" class="loading" style="display:none"><div class="spinner"></div>AI 批改中…</div>
+    <div id="cjResults"></div>
+    <div id="cjAgain" style="display:none;text-align:center;margin-top:20px">
+      <button class="btn btn-ghost" onclick="restartCj()">再来一组</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       Error Book & Memory
+       ═══════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="panelEb">
+
+    <!-- 记忆曲线概览 -->
+    <div class="card" style="margin-bottom:20px">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:14px"><i data-lucide="brain" class="lucide-sm"></i> 记忆曲线</h3>
+      <div class="mem-cards" id="memCards">
+        <div style="color:var(--text-tertiary);font-size:13px">加载中…</div>
+      </div>
+      <div style="margin-top:14px">
+        <span style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;display:block">练习打卡（近一年）</span>
+        <div class="gh-wrap">
+          <div class="gh-inner">
+            <div class="gh-weeks" id="ghWeeks"></div>
+            <div class="gh-grid-wrap">
+              <div class="gh-months" id="ghMonths"></div>
+              <div class="gh-grid" id="ghGrid"></div>
+            </div>
+          </div>
+          <div class="gh-legend">
+            <span>少</span>
+            <div class="gh-cell" data-level="0"></div>
+            <div class="gh-cell" data-level="1"></div>
+            <div class="gh-cell" data-level="2"></div>
+            <div class="gh-cell" data-level="3"></div>
+            <div class="gh-cell" data-level="4"></div>
+            <span>多</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 操作栏 -->
+    <div class="eb-header">
+      <span style="font-weight:700;font-size:15px">错题本</span>
+      <span style="font-size:12px;color:var(--text-secondary)" id="ebStats">—</span>
+      <span class="eb-pills" style="margin-left:auto">
+        <span class="eb-pill active" onclick="ebFilter('')" id="ebAll">全部</span>
+        <span class="eb-pill" onclick="ebFilter('classification')" id="ebCls">分类</span>
+        <span class="eb-pill" onclick="ebFilter('conjugation')" id="ebCj">变化</span>
+      </span>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startEbReview()" style="font-size:14px;padding:9px 22px" id="ebReviewBtn"><i data-lucide="book-open-check" class="lucide-sm"></i> 复习今日错题</button>
+      <button class="eb-pill danger" onclick="clearEb()">清空筛选错题</button>
+    </div>
+
+    <!-- 错题列表 -->
+    <div class="eb-list" id="ebList"><p style="color:var(--text-tertiary);font-size:13px">加载中…</p></div>
+
+    <!-- 错题重练区 -->
+    <div class="eb-review-area" id="ebReviewArea" style="display:none"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       Table Fill
+       ═══════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="panelTb">
+    <div id="tbStart" class="card empty-state">
+      <p>背诵<strong>动词变化一览表</strong>，AI 随机挖空，你来填空</p>
+      <p class="dim">8 种变形 × 4 种动词类型 = 32 个单元格</p>
+      <button class="btn-start" onclick="startTb()">开始练习</button>
+    </div>
+    <div id="tbEx" style="display:none">
+      <div class="card" style="overflow-x:auto;padding:20px">
+        <div id="tbTable"></div>
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn btn-primary" onclick="submitTb()" id="tbSubmit"><i data-lucide="clipboard-check" class="lucide-sm"></i> 提交验证</button>
+        <button class="btn btn-ghost" onclick="restartTb()" style="margin-left:8px"><i data-lucide="refresh-cw" class="lucide-sm"></i> 重新挖空</button>
+      </div>
+    </div>
+    <div id="tbCheck" class="loading" style="display:none"><div class="spinner"></div>AI 批改中…</div>
+    <div id="tbResults"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       Taiji Sentence Pattern
+       ═══════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="panelTj">
+    <div class="tj-stage" id="tjStage">☯ 点击太极图，探索日语基本句型的演化</div>
+    <div class="tj-container" id="tjContainer"></div>
+    <div class="tj-breadcrumb" id="tjBreadcrumb"></div>
+    <div class="tj-detail" id="tjDetail"></div>
+    <div class="tj-reset" id="tjReset"><button onclick="resetTaiji()">↺ 返回太极</button></div>
+  </div>
+
+  <!-- History -->
+  <div class="hist-toggle">
+    <button class="btn btn-ghost" onclick="toggleHist()" style="font-size:14px;padding:8px 20px">📊 练习记录</button>
+  </div>
+  <div class="hist-panel" id="histPanel"><div id="histList"></div></div>
+
+</div><!-- /main-col -->
+<aside class="bulletin" id="bulletinBoard">
+  <div class="bulletin-title">📋 备忘录</div>
+  <textarea id="bulletinText" placeholder="在这里记录需要重点回顾的内容…&#10;比如易错语法点、重点句型、变形规则等。"></textarea>
+  <div class="bulletin-saved" id="bulletinSaved">✓ 已保存</div>
+  <div class="bulletin-actions">
+    <button class="btn-chalk" onclick="bulletinClear()">清空</button>
+    <button class="btn-chalk primary" onclick="bulletinSave()">保存</button>
+  </div>
+</aside>
+</div><!-- /wrap -->
+
+<div class="footer">特別鳴謝：<strong>廖兆陽 老師</strong> 悉心指導</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  Theme
+// ═══════════════════════════════════════════════════════════
+(function(){const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);updateIcon()})()
+function toggleTheme(){const c=document.documentElement.getAttribute('data-theme');const n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateIcon()}
+function updateIcon(){const t=document.documentElement.getAttribute('data-theme');const i=document.getElementById('themeBtn').querySelector('i');if(i)i.setAttribute('data-lucide',t==='dark'?'moon':'sun');lucide.createIcons()}
+
+// ═══════════════════════════════════════════════════════════
+//  Auth & Init
+// ═══════════════════════════════════════════════════════════
+let hasKey=false;
+(async function(){
+  try{
+    const r=await fetch('/api/auth/me');const d=await r.json();
+    if(!d.logged_in){location.href='/login';return}
+    document.getElementById('nUser').textContent=d.username;
+    hasKey=d.has_api_key;updateStatus();
+    if(!hasKey)document.getElementById('alertNoKey').style.display='block';
+    lucide.createIcons();
+    loadHist();
+    loadBulletin();
+  }catch(e){}
+})();
+function updateStatus(){
+  document.getElementById('nDot').className='nav-dot '+(hasKey?'on':'off');
+  document.getElementById('nStxt').textContent=hasKey?'已配置':'未配置';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  Settings
+// ═══════════════════════════════════════════════════════════
+function openSettings(){
+  document.getElementById('modalErr').style.display='none';
+  document.getElementById('modalOk').style.display='none';
+  document.getElementById('apiKeyInput').value='';
+  document.getElementById('settingsModal').classList.add('show');
+}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('show')}
+async function saveApiKey(){
+  const k=document.getElementById('apiKeyInput').value.trim();
+  const me=document.getElementById('modalErr'),mo=document.getElementById('modalOk');
+  me.style.display='none';mo.style.display='none';
+  try{
+    const r=await fetch('/api/auth/api-key',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:k})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'保存失败');
+    hasKey=true;updateStatus();document.getElementById('alertNoKey').style.display='none';document.getElementById('alertErr').style.display='none';
+    mo.textContent='已保存';mo.className='modal-msg success';mo.style.display='block';
+    setTimeout(closeSettings,1000);
+  }catch(e){me.textContent=e.message;me.className='modal-msg error';me.style.display='block'}
+}
+async function doLogout(){await fetch('/api/auth/logout',{method:'POST'});location.href='/login'}
+
+// ═══════════════════════════════════════════════════════════
+//  Tabs
+// ═══════════════════════════════════════════════════════════
+function switchTab(t){
+  document.getElementById('tCls').classList.toggle('active',t==='cls');
+  document.getElementById('tCj').classList.toggle('active',t==='cj');
+  document.getElementById('tEb').classList.toggle('active',t==='eb');
+  document.getElementById('tTb').classList.toggle('active',t==='tb');
+  document.getElementById('panelCls').classList.toggle('active',t==='cls');
+  document.getElementById('panelCj').classList.toggle('active',t==='cj');
+  document.getElementById('panelEb').classList.toggle('active',t==='eb');
+  document.getElementById('panelTb').classList.toggle('active',t==='tb');
+  document.getElementById('tTj').classList.toggle('active',t==='tj');
+  document.getElementById('panelTj').classList.toggle('active',t==='tj');
+  if(t==='eb')loadEbData();
+  if(t==='tj'){initTaiji();resetTaiji();}
+}
+
+// ═══════════════════════════════════════════════════════════
+//  API helper
+// ═══════════════════════════════════════════════════════════
+async function api(u,b){
+  const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+  const d=await r.json();
+  if(!r.ok){
+    if(d.code==='NO_API_KEY'){hasKey=false;updateStatus();document.getElementById('alertNoKey').style.display='block'}
+    throw new Error(d.error||`HTTP ${r.status}`)
+  }
+  return d;
+}
+function showErr(m){const e=document.getElementById('alertErr');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',6000)}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+// ═══════════════════════════════════════════════════════════
+//  Classification (Slide Card mode)
+// ═══════════════════════════════════════════════════════════
+let cv=[],cr=null,clsAnswers={},clsIdx=0,clsAnim=false;
+
+async function startCls(){
+  if(!hasKey){document.getElementById('alertNoKey').style.display='block';return}
+  document.getElementById('alertErr').style.display='none';
+  hide('clsStart','clsEx','clsResults','clsAgain');showL('clsLoad');
+  try{
+    const d=await api('/api/generate-classification',{});cv=d.verbs||[];
+    if(!cv.length)throw new Error('未返回数据');
+    clsAnswers={};clsIdx=0;renderClsCard();hideL('clsLoad');showB('clsEx');
+  }catch(e){showErr(e.message);hideL('clsLoad');showB('clsStart')}
+}
+
+function renderClsCard(dir){
+  if(clsIdx<0||clsIdx>=cv.length)return;
+  const v=cv[clsIdx],prev=clsAnswers[v.id]||'';
+  const card=document.getElementById('clsCard');
+  const html=`<div class="sc-num">第 ${clsIdx+1} / ${cv.length} 题</div>
+    <div class="sc-verb">${esc(v.verb)}</div>
+    <div class="sc-reading">${esc(v.reading)}</div>
+    <div class="sc-meaning">${esc(v.meaning)}</div>
+    <select onchange="onClsSelect(${v.id},this.value)" id="selCls${v.id}">
+      <option value="">— 选择动词类型 —</option>
+      <option value="五段动词" ${prev==='五段动词'?'selected':''}>五段動詞</option>
+      <option value="上一段动词" ${prev==='上一段动词'?'selected':''}>上一段動詞</option>
+      <option value="下一段动词" ${prev==='下一段动词'?'selected':''}>下一段動詞</option>
+      <option value="カ变动词" ${prev==='カ变动词'?'selected':''}>カ変動詞</option>
+      <option value="サ变动词" ${prev==='サ变动词'?'selected':''}>サ変動詞</option>
+    </select>`;
+
+  if(dir==='next'){
+    card.classList.add('anim-out');
+    setTimeout(()=>{card.innerHTML=html;card.classList.remove('anim-out');card.classList.add('anim-in');setTimeout(()=>card.classList.remove('anim-in'),350)},300);
+  }else if(dir==='prev'){
+    card.style.transform='translateX(30%)';card.style.opacity='0';
+    setTimeout(()=>{card.innerHTML=html;card.style.transform='';card.style.opacity='';card.classList.add('anim-in');setTimeout(()=>card.classList.remove('anim-in'),350)},200);
+  }else{
+    card.innerHTML=html;
+  }
+  updateClsProgress();
+}
+
+function onClsSelect(vid,val){
+  if(!val||clsAnim)return;
+  clsAnswers[vid]=val;
+  if(clsIdx<cv.length-1){clsIdx++;renderClsCard('next')}
+  updateClsProgress();
+}
+
+function prevClsCard(){
+  if(clsIdx<=0)return;
+  clsIdx--;renderClsCard('prev');
+}
+function nextClsCard(){
+  if(clsIdx>=cv.length-1)return;
+  clsIdx++;renderClsCard('next');
+}
+
+function updateClsProgress(){
+  const done=Object.keys(clsAnswers).length,total=cv.length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('clsProgressFill').style.width=pct+'%';
+  document.getElementById('clsProgressText').textContent=`已答 ${done} / ${total}`;
+  document.getElementById('clsCounter').textContent=`${clsIdx+1} / ${total}`;
+  document.getElementById('clsPrevBtn').disabled=clsIdx<=0;
+  document.getElementById('clsNextBtn').disabled=clsIdx>=total-1;
+}
+
+async function submitCls(){
+  const u=cv.filter(v=>!clsAnswers[v.id]);
+  if(u.length&&!confirm(`还有 ${u.length} 个动词未选择，确定交卷吗？`))return;
+  const b=document.getElementById('clsSubmit');b.disabled=true;showL('clsCheck');
+  try{
+    const d=await api('/api/check-classification',{verbs:cv,answers:clsAnswers});cr=d;
+    renderClsR(d);hideL('clsCheck');showB('clsAgain');loadHist();
+  }catch(e){showErr(e.message);hideL('clsCheck');b.disabled=false}
+}
+
+function renderClsR(d){
+  // 隐藏滑动元素，显示结果铺开
+  document.getElementById('clsSlideContainer').style.display='none';
+  document.getElementById('clsSubmit').style.display='none';
+  var pw=document.querySelector('.progress-wrap');if(pw)pw.style.display='none';
+  var sn=document.querySelector('.slide-nav');if(sn)sn.style.display='none';
+
+  const s=d.summary||{};
+  document.getElementById('clsResults').innerHTML=`
+    <div class="summary"><div class="score">${esc(s.score||'--')}</div><div class="detail">正确 ${s.correct_count||0} / ${s.total||30} · 错误 ${s.wrong_count||0}</div><div class="comment">${esc(s.comment||'')}</div></div>
+    <div class="verbs-grid">${cv.map(v=>{
+      const r=(d.results||[]).find(x=>x.id==v.id);
+      if(!r)return '';
+      const ok=r.is_correct;
+      return `<div class="vc ${ok?'correct':'wrong'}">
+        <div class="vt">${esc(v.verb)}</div><div class="vr">${esc(v.reading)}</div><div class="vm">${esc(v.meaning)}</div>
+        <div style="font-size:12px;margin-top:4px">你选：${esc(clsAnswers[v.id]||'未作答')}</div>
+        ${ok?'<span class="badge ok"><i data-lucide="check" class="lucide-sm lucide-ok"></i> 正确</span>':`<span class="badge err"><i data-lucide="x" class="lucide-sm lucide-err"></i> 正确：${esc(r.correct_answer||'')}</span>${r.correction?`<div class="correction"><i data-lucide="lightbulb" class="lucide-sm"></i> ${esc(r.correction)}</div>`:''}`}
+      </div>`;
+    }).join('')}</div>`;
+  document.getElementById('clsResults').style.display='block';
+  lucide.createIcons();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartCls(){
+  cv=[];cr=null;clsAnswers={};clsIdx=0;
+  hide('clsEx','clsAgain');showB('clsStart');
+  document.getElementById('clsSubmit').disabled=false;
+  document.getElementById('clsSubmit').style.display='';
+  document.getElementById('clsSlideContainer').style.display='';
+  document.getElementById('clsCard').innerHTML='';
+  document.getElementById('clsResults').innerHTML='';
+  var pw=document.querySelector('.progress-wrap');if(pw)pw.style.display='';
+  var sn=document.querySelector('.slide-nav');if(sn)sn.style.display='';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  Conjugation
+// ═══════════════════════════════════════════════════════════
+let jv=[],jr=null;
+const FS=[['nai_form','ない形'],['masu_form','ます形'],['meirei_form','命令形'],['ba_form','ば形'],['you_form','う/よう形'],['te_form','て形'],['ta_form','た形']];
+async function startCj(){
+  if(!hasKey){document.getElementById('alertNoKey').style.display='block';return}
+  document.getElementById('alertErr').style.display='none';
+  hide('cjStart','cjEx','cjResults','cjAgain');showL('cjLoad');
+  try{
+    const d=await api('/api/generate-conjugation',{});jv=d.verbs||[];
+    if(!jv.length)throw new Error('未返回数据');
+    renderCj();hideL('cjLoad');showB('cjEx');
+  }catch(e){showErr(e.message);hideL('cjLoad');showB('cjStart')}
+}
+function renderCj(){
+  document.getElementById('cjBlocks').innerHTML=jv.map(v=>`
+    <div class="cjb" id="cjb${v.id}">
+      <div class="cjb-header">
+        <span class="cjb-verb">${esc(v.verb)}</span><span class="cjb-reading">${esc(v.reading)}</span>
+        <span class="cjb-type">${esc(v.type)}</span><span class="cjb-meaning">${esc(v.meaning)}</span>
+      </div>
+      <div class="cjb-forms">${FS.map(([k,l])=>`<div class="fg" id="cjfg${v.id}${k}"><label>${l}</label><input id="cji${v.id}${k}" placeholder="输入" autocomplete="off"></div>`).join('')}</div>
+    </div>`).join('');
+}
+async function submitCj(){
+  const a={};jv.forEach(v=>{const o={};FS.forEach(([k])=>{const i=document.getElementById('cji'+v.id+k);o[k]=i?i.value.trim():''});a[v.id]=o});
+  let e=0;Object.values(a).forEach(x=>Object.values(x).forEach(y=>{if(!y)e++}));
+  if(e&&!confirm(`还有 ${e} 个空未填，确定交卷吗？`))return;
+  const b=document.getElementById('cjSubmit');b.disabled=true;showL('cjCheck');
+  try{
+    const d=await api('/api/check-conjugation',{verbs:jv,answers:a});jr=d;renderCjR(d);
+    hideL('cjCheck');showB('cjAgain');loadHist();
+  }catch(e){showErr(e.message);hideL('cjCheck');b.disabled=false}
+}
+function renderCjR(d){
+  const s=d.summary||{};
+  document.getElementById('cjResults').innerHTML=`<div class="summary"><div class="score">${esc(s.score||'--')}</div><div class="detail">正确 ${s.correct_count||0} / ${s.total_questions||70} · 错误 ${s.wrong_count||0}</div><div class="comment">${esc(s.comment||'')}</div></div>`;
+  (d.results||[]).forEach(r=>{Object.entries(r.checks||{}).forEach(([k,ch])=>{
+    const fg=document.getElementById('cjfg'+r.id+k),i=document.getElementById('cji'+r.id+k);
+    if(!fg||!i)return;
+    i.style.borderColor=ch.is_correct?'var(--success)':'var(--error)';
+    i.style.background=ch.is_correct?'rgba(52,199,89,.06)':'rgba(255,59,48,.06)';i.disabled=true;
+    let h='';if(ch.is_correct)h='<span class="f-ok"><i data-lucide="check" class="lucide-sm lucide-ok"></i></span>';
+    else{h='<span class="f-err"><i data-lucide="x" class="lucide-sm lucide-err"></i> '+esc(ch.correct_answer||'')+'</span>';if(ch.correction)h+='<div class="f-fix">'+esc(ch.correction)+'</div>'}
+    const x=document.createElement('div');x.innerHTML=h;fg.appendChild(x);
+  })});
+  lucide.createIcons();
+  scrollTo({top:0,behavior:'smooth'});
+}
+function restartCj(){jv=[];jr=null;hide('cjEx','cjResults','cjAgain');document.getElementById('cjBlocks').innerHTML='';showB('cjStart');document.getElementById('cjSubmit').disabled=false}
+
+// ═══════════════════════════════════════════════════════════
+//  History
+// ═══════════════════════════════════════════════════════════
+async function loadHist(){
+  try{const r=await fetch('/api/auth/records');const d=await r.json();if(!d.records||!d.records.length){document.getElementById('histList').innerHTML='<p style="color:var(--text-tertiary);font-size:13px;padding:8px 0">暂无记录</p>';return}
+    const m={classification:'<i data-lucide="list-checks" class="lucide-sm"></i> 分类',conjugation:'<i data-lucide="pencil" class="lucide-sm"></i> 变化'};
+    document.getElementById('histList').innerHTML=d.records.map(r=>`<div class="hist-item"><span class="ht">${m[r.practice_type]||r.practice_type}</span><span class="hs">${esc(r.score||'--')}</span><span style="font-size:11px;color:var(--text-tertiary)">${r.correct}/${r.total}</span><span class="hm">${(r.created_at||'').replace('T',' ').substring(0,16)}</span></div>`).join('');
+  lucide.createIcons();
+  }catch(e){}
+}
+function toggleHist(){const p=document.getElementById('histPanel');p.classList.toggle('show');if(p.classList.contains('show'))loadHist()}
+
+// ═══════════════════════════════════════════════════════════
+//  DOM helpers
+// ═══════════════════════════════════════════════════════════
+function hide(...ids){ids.forEach(id=>document.getElementById(id).style.display='none')}
+function showB(...ids){ids.forEach(id=>document.getElementById(id).style.display='block')}
+function showL(id){document.getElementById(id).style.display='flex'}
+function hideL(id){document.getElementById(id).style.display='none'}
+
+// ═══════════════════════════════════════════════════════════
+//  Error Book & Memory Curve
+// ═══════════════════════════════════════════════════════════
+let ebFilterType='',ebItems=[],ebReviewMode=false;
+
+async function loadEbData(){
+  loadMemCurve();loadCalendar();loadEbList();
+}
+
+async function loadMemCurve(){
+  try{
+    const r=await fetch('/api/error-book/stats');const d=await r.json();
+    const cards=document.getElementById('memCards');
+    cards.innerHTML=d.curve?Object.entries(d.curve).map(([s,c])=>{
+      const n=['新增','1天后','3天后','7天后','15天后','30天后','已掌握'][parseInt(s)]||s;
+      return `<div class="mem-card${parseInt(s)===0?' highlight':''}"><div class="mc-num">${c}</div><div class="mc-label">${n}</div></div>`;
+    }).join(''):'';
+    document.getElementById('ebStats').textContent=`共 ${d.total||0} 题 · 待复习 ${d.due||0} 题`;
+    document.getElementById('ebReviewBtn').innerHTML=d.due>0?`<i data-lucide="book-open-check" class="lucide-sm"></i> 复习待办（${d.due}题）`:'<i data-lucide="check-circle" class="lucide-sm lucide-ok"></i> 暂无待复习';
+    lucide.createIcons();
+  }catch(e){}
+}
+
+async function loadCalendar(){
+  try{
+    const r=await fetch('/api/daily-stats?days=380');const d=await r.json();
+    const counts={};(d.stats||[]).forEach(s=>{counts[s.checkin_date]=s.practice_count});
+    const today=new Date();today.setHours(0,0,0,0);
+    // 从52周前的周日开始
+    const start=new Date(today);start.setDate(start.getDate()-start.getDay()-52*7);
+
+    // 周标签（仅周一三五）
+    const weekLabels=['','一','','三','','五',''];
+    document.getElementById('ghWeeks').innerHTML=weekLabels.map(l=>`<span>${l}</span>`).join('');
+
+    // 构建日期网格
+    const cells=[];const months=[];
+    let lastMonth=-1;const d2=new Date(start);
+    for(let i=0;i<53*7;i++){
+      const ds=d2.toISOString().substring(0,10);
+      const cnt=counts[ds]||0;
+      let lvl=0;if(cnt>=4)lvl=4;else if(cnt>=3)lvl=3;else if(cnt>=2)lvl=2;else if(cnt>=1)lvl=1;
+      cells.push(`<div class="gh-cell" data-level="${lvl}" title="${ds}：${cnt||'无'}次练习" tabindex="-1"></div>`);
+      // 记录月份标签
+      const m=d2.getMonth();
+      if(m!==lastMonth&&d2.getDate()<=7){
+        months.push({col:Math.floor(i/7),label:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'][m]});
+        lastMonth=m;
+      }
+      d2.setDate(d2.getDate()+1);
+    }
+    document.getElementById('ghGrid').innerHTML=cells.join('');
+    document.getElementById('ghMonths').innerHTML=months.map(m=>`<span style="left:${m.col*16}px">${m.label}</span>`).join('');
+  }catch(e){}
+}
+
+function ebFilter(t){
+  ebFilterType=t;
+  document.getElementById('ebAll').classList.toggle('active',t==='');
+  document.getElementById('ebCls').classList.toggle('active',t==='classification');
+  document.getElementById('ebCj').classList.toggle('active',t==='conjugation');
+  loadEbList();
+}
+
+async function loadEbList(){
+  try{
+    const u=ebFilterType?`/api/error-book?type=${ebFilterType}`:'/api/error-book';
+    const r=await fetch(u);const d=await r.json();ebItems=d.items||[];
+    if(!ebItems.length){document.getElementById('ebList').innerHTML='<p style="color:var(--text-tertiary);font-size:13px;padding:8px 0"><i data-lucide="party-popper" class="lucide-sm"></i> 暂无错题</p>';lucide.createIcons();return}
+    document.getElementById('ebList').innerHTML=ebItems.map(e=>`
+      <div class="eb-item" id="ebi${e.id}" onclick="toggleEbDetail(${e.id})">
+        <span class="ei-verb">${esc(e.verb)}</span>
+        <span class="ei-reading">${esc(e.reading||'')}</span>
+        ${e.practice_type==='classification'?`<span class="ei-type">分类</span><span class="ei-wrong">你选：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`:`<span class="ei-type">变化·${esc(e.form_name||'')}</span><span class="ei-wrong">你写：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`}
+        ${(e.error_count||0)>1?`<span style="font-size:11px;color:var(--error);font-weight:700;background:var(--error-bg);padding:2px 7px;border-radius:100px" title="累计错误 ${e.error_count||1} 次"><i data-lucide="x" class="lucide-sm lucide-err"></i> ${e.error_count||1}</span>`:''}
+        <span class="ei-stage">${['新增','1天后','3天后','7天后','15天后','30天后','已掌握'][e.review_stage]||''}</span>
+        <span class="ei-del" onclick="event.stopPropagation();delEb(${e.id})"><i data-lucide="x"></i></span>
+        ${e.correction?`<div class="eb-detail"><i data-lucide="lightbulb" class="lucide-sm"></i> ${esc(e.correction)}</div>`:''}
+      </div>`).join('');
+  lucide.createIcons();
+  }catch(e){}
+}
+
+async function delEb(id){
+  if(!confirm('删除这条错题？'))return;
+  try{await fetch(`/api/error-book/${id}`,{method:'DELETE'});document.getElementById('ebi'+id)?.remove();loadMemCurve()}catch(e){}
+}
+
+function toggleEbDetail(id){
+  document.getElementById('ebi'+id)?.classList.toggle('expanded');
+}
+
+async function clearEb(){
+  const t=ebFilterType||'全部';
+  if(!confirm(`确定清空「${t}」错题？`))return;
+  try{
+    const u=ebFilterType?`/api/error-book/clear?type=${ebFilterType}`:'/api/error-book/clear';
+    await fetch(u,{method:'DELETE'});loadEbData();
+  }catch(e){}
+}
+
+async function startEbReview(){
+  const r=await fetch('/api/error-book/due');const d=await r.json();
+  const due=d.items||[];
+  if(!due.length){alert('暂无需要复习的错题！');return}
+  ebReviewMode=true;
+  const cls=due.filter(e=>e.practice_type==='classification');
+  const cj=due.filter(e=>e.practice_type==='conjugation');
+  let html='<h3 style="margin-bottom:16px;font-weight:700"><i data-lucide="book-open-check" class="lucide-sm"></i> 错题复习（共 '+due.length+' 题）</h3>';
+
+  // 分类错题
+  if(cls.length){
+    html+=`<div style="margin-bottom:16px"><strong style="font-size:14px">动词分类（${cls.length}题）</strong></div>`;
+    html+='<div class="verbs-grid">';
+    cls.forEach((e,i)=>{
+      html+=`<div class="vc" id="ervc${e.id}"><div class="vt">${esc(e.verb)}</div><div class="vr">${esc(e.reading||'')}</div><div class="vm">${esc(e.meaning||'')}</div><select id="ervs${e.id}"><option value="">选择类型</option><option>五段动词</option><option>上一段动词</option><option>下一段动词</option><option>カ变动词</option><option>サ变动词</option></select></div>`;
+    });
+    html+='</div>';
+  }
+
+  // 变化错题
+  if(cj.length){
+    const fmap={'nai_form':'ない形','masu_form':'ます形','meirei_form':'命令形','ba_form':'ば形','you_form':'う/よう形','te_form':'て形','ta_form':'た形'};
+    html+=`<div style="margin-top:18px;margin-bottom:16px"><strong style="font-size:14px">动词变化（${cj.length}题）</strong></div>`;
+    cj.forEach(e=>{
+      html+=`<div class="cjb"><div class="cjb-header"><span class="cjb-verb">${esc(e.verb)}</span><span class="cjb-reading">${esc(e.reading||'')}</span><span class="cjb-type">${esc(e.verb_type||'')}</span></div><div class="cjb-forms"><div class="fg" id="ervfg${e.id}"><label>${fmap[e.form_name]||e.form_name}</label><input id="ervi${e.id}" placeholder="输入" autocomplete="off"></div></div></div>`;
+    });
+  }
+
+  html+=`<div style="text-align:center;margin-top:20px"><button class="btn btn-primary" onclick="submitEbReview()">提交复习</button> <button class="btn btn-ghost" onclick="cancelEbReview()" style="margin-left:8px">取消</button></div>`;
+  document.getElementById('ebReviewArea').innerHTML=html;
+  document.getElementById('ebReviewArea').style.display='block';
+  document.getElementById('ebList').style.display='none';
+  lucide.createIcons();
+  scrollTo({top:document.getElementById('ebReviewArea').offsetTop-80,behavior:'smooth'});
+}
+
+function cancelEbReview(){
+  ebReviewMode=false;
+  document.getElementById('ebReviewArea').style.display='none';
+  document.getElementById('ebList').style.display='block';
+}
+
+async function submitEbReview(){
+  const r=await fetch('/api/error-book/due');const d=await r.json();
+  const due=d.items||[];
+  let correct=0,wrong=0;
+
+  for(const e of due){
+    let isOk=false;
+    if(e.practice_type==='classification'){
+      const sel=document.getElementById('ervs'+e.id);
+      const ua=sel?sel.value:'';
+      isOk=ua===e.correct_answer;
+      // 更新UI
+      const c=document.getElementById('ervc'+e.id);
+      if(c){c.className='vc '+(isOk?'correct':'wrong');if(sel)sel.disabled=true;
+        const b=isOk?'<span class="badge ok"><i data-lucide="check" class="lucide-sm lucide-ok"></i></span>':`<span class="badge err"><i data-lucide="x" class="lucide-sm lucide-err"></i> 正确：${esc(e.correct_answer||'')}</span>`;
+        const x=document.createElement('div');x.innerHTML=b;c.appendChild(x);
+      }
+    }else{
+      const inp=document.getElementById('ervi'+e.id);
+      const ua=inp?inp.value.trim():'';
+      isOk=ua===e.correct_answer;
+      const fg=document.getElementById('ervfg'+e.id);
+      if(fg&&inp){inp.style.borderColor=isOk?'var(--success)':'var(--error)';inp.style.background=isOk?'rgba(52,199,89,.06)':'rgba(255,59,48,.06)';inp.disabled=true;
+        const h=isOk?'<span class="f-ok"><i data-lucide="check" class="lucide-sm lucide-ok"></i></span>':`<span class="f-err"><i data-lucide="x" class="lucide-sm lucide-err"></i> ${esc(e.correct_answer||'')}</span>`;
+        const x=document.createElement('div');x.innerHTML=h;fg.appendChild(x);
+      }
+    }
+    if(isOk)correct++;else wrong++;
+    // 更新记忆曲线
+    try{await fetch('/api/error-book/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({error_id:e.id,is_correct:isOk})})}catch(ex){}
+  }
+
+  document.getElementById('ebReviewArea').insertAdjacentHTML('beforeend',`<div class="summary" style="margin-top:16px"><div class="score">${correct}/${due.length}</div><div class="detail">正确 ${correct} · 错误 ${wrong}</div></div>`);
+  lucide.createIcons();
+  setTimeout(()=>{cancelEbReview();loadEbData()},2000);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  Table Fill (填表背诵)
+// ═══════════════════════════════════════════════════════════
+const TB_ROWS=["ない形","ます形","原形判断","原形+名词","命令形","ば形","う/よう形","て形/た形"];
+const TB_COLS=["五段动词","上下段动词","カ变动词","サ变动词"];
+const TB_ANS=[
+  ["あ段＋ない","去る＋ない","こ＋ない","し＋ない"],
+  ["い段＋ます","去る＋ます","き＋ます","し＋ます"],
+  ["非る结尾/あうお段+る","い段+る/え段+る","来る","する/汉字+する"],
+  ["う段＋名词","原形＋名词","来る＋名词","する＋名词"],
+  ["え段（不加字）","去る＋ろ","こ＋い","し＋ろ"],
+  ["え段＋ば","去る＋れば","く＋れば","す＋れば"],
+  ["お段＋う","去る＋よう","こ＋よう","し＋よう"],
+  ["音变规则","去る＋て／た","き＋て／た","し＋て／た"],
+];
+let tbBlanks=[],tbResults=null;
+
+function startTb(){
+  if(!hasKey){document.getElementById('alertNoKey').style.display='block';return}
+  hide('tbStart','tbEx','tbResults');showB('tbStart');
+  const all=[];for(let r=0;r<8;r++)for(let c=0;c<4;c++)all.push([r,c]);
+  shuffle(all);const n=18+Math.floor(Math.random()*5);tbBlanks=all.slice(0,n);
+  renderTb();hide('tbStart');showB('tbEx');
+  document.getElementById('tbResults').innerHTML='';
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+
+function renderTb(){
+  const bs=new Set(tbBlanks.map(b=>b[0]+'_'+b[1]));
+  let h='<table class="tb-table"><thead><tr><th></th>'+TB_COLS.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
+  for(let r=0;r<8;r++){
+    h+=`<tr><td class="rl">${TB_ROWS[r]}</td>`;
+    for(let c=0;c<4;c++){
+      if(bs.has(r+'_'+c))h+=`<td id="tbc${r}_${c}"><input id="tbi${r}_${c}" placeholder="?" autocomplete="off"></td>`;
+      else h+=`<td>${esc(TB_ANS[r][c])}</td>`;
+    }
+    h+='</tr>';
+  }
+  h+='</tbody></table>';
+  document.getElementById('tbTable').innerHTML=h;
+}
+
+async function submitTb(){
+  const a={};tbBlanks.forEach(b=>{const i=document.getElementById('tbi'+b[0]+'_'+b[1]);a[b[0]+'_'+b[1]]=i?i.value.trim():''});
+  const b=document.getElementById('tbSubmit');b.disabled=true;showL('tbCheck');
+  try{
+    const d=await api('/api/check-table',{blanks:tbBlanks,answers:a});tbResults=d;
+    renderTbR(d);hideL('tbCheck');
+  }catch(e){showErr(e.message);hideL('tbCheck');b.disabled=false}
+}
+
+function renderTbR(d){
+  const s=d.summary||{};
+  document.getElementById('tbResults').innerHTML=`<div class="summary"><div class="score">${esc(s.score||'--')}</div><div class="detail">正确 ${s.correct_count||0} / ${s.total||tbBlanks.length} · 错误 ${s.wrong_count||0}</div><div class="comment">${esc(s.comment||'')}</div></div>`;
+  (d.results||[]).forEach(r=>{
+    const td=document.getElementById('tbc'+r.row+'_'+r.col);
+    if(!td)return;
+    if(r.is_correct)td.className='fill-ok';
+    else{td.className='fill-err';if(r.correction){const x=document.createElement('div');x.className='fill-fix';x.innerHTML='<i data-lucide=\"check\" class=\"lucide-sm lucide-ok\"></i> '+esc(r.correct_answer);td.appendChild(x);lucide.createIcons()}}
+  });
+  scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartTb(){
+  tbBlanks=[];tbResults=null;hide('tbEx','tbResults');showB('tbStart');
+  document.getElementById('tbSubmit').disabled=false;
+}
+
+// ── 口诀面板 ────────────────────────────────────────────────
+function toggleRuleCard(){
+  const c=document.getElementById('ruleCard');
+  const hint=c.querySelector('.rh-hint');
+  c.classList.toggle('open');
+  hint.textContent=c.classList.contains('open')?'点击收起':'点击展开';
+}
+
+// 太极句型 — 易经卦象数据
+const TAIJI_DATA={sixiang:[
+{id:'n',name:'名词述语文',trigram:'\u268F',pattern:'名词述语文',desc:'名词直接结句',example:'私は学生です。',exampleCn:'我是学生。',note:'…名词+です。敬体断定。太阴主静，承载万物——名词是日语句子的根基。'},
+{id:'adjv',name:'形容動詞述語文',trigram:'\u268D',pattern:'形容動詞述語文',desc:'形容动词词干+です',example:'この町は静かです。',exampleCn:'这个城镇很安静。',note:'…形容动词+です。词尾だ→です。少阳初动，修饰万物。'},
+{id:'adj',name:'形容詞述語文',trigram:'\u268E',pattern:'形容詞述語文',desc:'形容词原形+です',example:'この花は美しいです。',exampleCn:'这朵花很美。',note:'…形容词+です。です仅添加礼貌。少阴灵动，描绘状态。'},
+{id:'v',name:'動詞述語文',trigram:'\u268C',pattern:'動詞述語文',desc:'动词连用形+ます',example:'私は本を読みます。',exampleCn:'我读书。',note:'…动词+ます。太阳健行——动词驱动整个句子的变化与行动。'}
+],bagua:[
+{id:'n-desu',parent:'n',trigram:'\u2630',name:'乾',sub:'名词·敬体',pattern:'…名词 + です',desc:'敬体断定',example:'私は学生です。',exampleCn:'我是学生。',note:'\u2630 乾为天，天行健。以敬体「です」表达创造性的断定。'},
+{id:'n-da',parent:'n',trigram:'\u2637',name:'坤',sub:'名词·简体',pattern:'…名词 + だ',desc:'简体断定',example:'私は学生だ。',exampleCn:'我是学生。',note:'\u2637 坤为地，地势坤。以简体「だ」接纳现实、表达亲近。'},
+{id:'adjv-desu',parent:'adjv',trigram:'\u2632',name:'离',sub:'形容动词·敬体',pattern:'…形容动词 + です',desc:'华丽修饰',example:'この町は静かです。',exampleCn:'这个城镇很安静。',note:'\u2632 离为火，火曰炎上。敬体修饰带来明亮的表达。'},
+{id:'adjv-da',parent:'adjv',trigram:'\u2635',name:'坎',sub:'形容动词·简体',pattern:'…形容动词 + だ',desc:'深入表达',example:'この町は静かだ。',exampleCn:'这个城镇很安静。',note:'\u2635 坎为水，水曰润下。简体直接深入，真诚不加修饰。'},
+{id:'adj-desu',parent:'adj',trigram:'\u2633',name:'震',sub:'形容词·敬体',pattern:'…形容词 + です',desc:'生动描述',example:'この花は美しいです。',exampleCn:'这朵花很美。',note:'\u2633 震为雷，雷以动之。形容词+です给描述以活力。'},
+{id:'adj-dict',parent:'adj',trigram:'\u2634',name:'巽',sub:'形容词·简体',pattern:'…形容词（辞書形）',desc:'灵活表达',example:'この花は美しい。',exampleCn:'这朵花很美。',note:'\u2634 巽为风，风以散之。辞书形直接结句，灵活自然。'},
+{id:'v-masu',parent:'v',trigram:'\u2631',name:'兑',sub:'动词·敬体',pattern:'…动词 + ます',desc:'流畅动作',example:'私は本を読みます。',exampleCn:'我读书。',note:'\u2631 兑为泽，泽以说之。「ます」体流畅悦耳，最常用敬体。'},
+{id:'v-dict',parent:'v',trigram:'\u2636',name:'艮',sub:'动词·简体',pattern:'…动词辞書形（う段）',desc:'稳固形态',example:'私は本を読む。',exampleCn:'我读书。',note:'\u2636 艮为山，山以止之。辞书形如磐石稳固。'}
+]};
+let tjState='taiji',tjActiveSixiang=null;
+function buildTaijiSVG(){return'<svg viewBox="0 0 100 100" class="tj-taiji-svg" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tjCircle"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="none" stroke="var(--border-strong)" stroke-width="1.2"/><g clip-path="url(#tjCircle)"><path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 0 50 50 A24 24 0 0 1 50 2" fill="var(--text)" opacity="0.85" style="transition:fill .5s"/><path d="M50 2 A48 48 0 0 0 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2" fill="var(--bg-input)" style="transition:fill .5s"/><circle cx="50" cy="26" r="5.5" fill="var(--bg-input)" style="transition:fill .5s"/><circle cx="50" cy="74" r="5.5" fill="var(--text)" opacity="0.85" style="transition:fill .5s"/></g></svg>';}
+function initTaiji(){var c=document.getElementById('tjContainer');if(c.querySelector('.tj-center'))return;var ct=document.createElement('div');ct.className='tj-center pulse';ct.id='tjCenter';ct.innerHTML=buildTaijiSVG();ct.onclick=expandToSixiang;c.appendChild(ct);TAIJI_DATA.sixiang.forEach(function(s,i){var n=document.createElement('div');n.className='tj-node tj-sixiang';n.id='tjSixiang'+i;n.innerHTML='<div class="tj-nc">'+s.trigram+'</div><div class="tj-nl">'+s.name+'<sub>'+''+'</sub></div>';n.querySelector('.tj-nc').onclick=function(e){e.stopPropagation();expandToBagua(i);};c.appendChild(n);});TAIJI_DATA.bagua.forEach(function(b,i){var n=document.createElement('div');n.className='tj-node tj-bagua';n.id='tjBagua'+i;n.innerHTML='<div class="tj-nc">'+b.trigram+'</div><div class="tj-nl">'+b.name+'<sub>'+esc(b.sub)+'</sub></div>';n.querySelector('.tj-nc').onclick=function(e){e.stopPropagation();showBaguaDetail(i);};c.appendChild(n);});}
+function tjLayoutPositions(count,radius,startAngle){var cw=520,ch=520,cx=cw/2,cy=ch/2,pos=[];for(var i=0;i<count;i++){var a=startAngle+(i*2*Math.PI)/count;pos.push({left:cx+radius*Math.cos(a),top:cy+radius*Math.sin(a)});}return pos;}
+function expandToSixiang(){if(tjState!=='taiji')return;tjState='sixiang';var ct=document.getElementById('tjCenter');ct.classList.remove('pulse');ct.classList.add('small');ct.onclick=null;document.getElementById('tjStage').textContent='四象 — 四種基本句型';document.getElementById('tjBreadcrumb').innerHTML='<span onclick="resetTaiji()">☯ 太極</span> → 四象';document.getElementById('tjBreadcrumb').classList.add('show');document.getElementById('tjReset').classList.add('show');document.getElementById('tjDetail').classList.remove('show');var pos=tjLayoutPositions(4,165,-Math.PI/2);TAIJI_DATA.sixiang.forEach(function(s,i){var n=document.getElementById('tjSixiang'+i);n.style.left=pos[i].left+'px';n.style.top=pos[i].top+'px';n.classList.add('show');});}
+function expandToBagua(sixiangIdx){if(tjState!=='sixiang')return;tjState='bagua';tjActiveSixiang=sixiangIdx;var pid=TAIJI_DATA.sixiang[sixiangIdx].id;var bn=TAIJI_DATA.bagua.map(function(b,i){return{idx:i,d:b};}).filter(function(x){return x.d.parent===pid;});document.getElementById('tjStage').textContent='八卦 — 敬体与简体';var bp=TAIJI_DATA.sixiang[sixiangIdx];document.getElementById('tjBreadcrumb').innerHTML='<span onclick="resetTaiji()">☯ 太極</span> → <span onclick="backToSixiang()">四象·'+esc(bp.name)+'</span> → 八卦';document.getElementById('tjDetail').classList.remove('show');TAIJI_DATA.sixiang.forEach(function(s,i){document.getElementById('tjSixiang'+i).querySelector('.tj-nc').classList.toggle('active',i===sixiangIdx);});var cw=520,ch=520,cx=cw/2,cy=ch/2,radius=220;var baseA=-Math.PI/2+sixiangIdx*(Math.PI/2);var spreads=[-0.35,0.35];bn.forEach(function(x,i){var n=document.getElementById('tjBagua'+x.idx);var a=baseA+spreads[i];n.style.left=(cx+radius*Math.cos(a))+'px';n.style.top=(cy+radius*Math.sin(a))+'px';n.classList.add('show');});}
+function showBaguaDetail(baguaIdx){if(tjState!=='bagua')return;tjState='detail';var b=TAIJI_DATA.bagua[baguaIdx];document.getElementById('tjDetail').innerHTML='<div class="tj-detail-card"><div class="tdc-trigram">'+b.trigram+'</div><div class="tdc-label">'+b.name+' · '+esc(b.sub)+'</div><div class="tdc-pattern">'+esc(b.pattern)+'</div><div class="tdc-example">'+esc(b.example)+'<br><span style="font-size:13px;color:var(--text-tertiary)">'+esc(b.exampleCn)+'</span></div><div class="tdc-note">'+esc(b.note)+'</div></div>';document.getElementById('tjDetail').classList.add('show');document.getElementById('tjStage').textContent=b.name+'卦 — '+esc(b.sub);setTimeout(function(){document.getElementById('tjDetail').scrollIntoView({behavior:'smooth',block:'nearest'});},100);}
+function backToSixiang(){if(tjState!=='bagua'&&tjState!=='detail')return;tjState='sixiang';tjActiveSixiang=null;TAIJI_DATA.bagua.forEach(function(b,i){document.getElementById('tjBagua'+i).classList.remove('show');});TAIJI_DATA.sixiang.forEach(function(s,i){document.getElementById('tjSixiang'+i).querySelector('.tj-nc').classList.remove('active');});document.getElementById('tjDetail').classList.remove('show');document.getElementById('tjStage').textContent='四象 — 四種基本句型';document.getElementById('tjBreadcrumb').innerHTML='<span onclick="resetTaiji()">☯ 太極</span> → 四象';}
+function resetTaiji(){tjState='taiji';tjActiveSixiang=null;var ct=document.getElementById('tjCenter');ct.classList.add('pulse');ct.classList.remove('small');ct.onclick=expandToSixiang;TAIJI_DATA.sixiang.forEach(function(s,i){var n=document.getElementById('tjSixiang'+i);n.classList.remove('show');n.querySelector('.tj-nc').classList.remove('active');});TAIJI_DATA.bagua.forEach(function(b,i){document.getElementById('tjBagua'+i).classList.remove('show');});document.getElementById('tjDetail').classList.remove('show');document.getElementById('tjBreadcrumb').classList.remove('show');document.getElementById('tjReset').classList.remove('show');document.getElementById('tjStage').textContent='☯ 点击太极图，探索日语基本句型的演化';}
+
+// 黑板报
+async function loadBulletin(){
+  try{
+    const r=await fetch('/api/bulletin');const d=await r.json();
+    document.getElementById('bulletinText').value=d.content||'';
+  }catch(e){}
+}
+async function bulletinSave(){
+  const ta=document.getElementById('bulletinText');
+  const content=ta.value.trim();
+  try{
+    await fetch('/api/bulletin',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content})});
+    document.getElementById('bulletinSaved').classList.add('show');
+    setTimeout(function(){document.getElementById('bulletinSaved').classList.remove('show');},1800);
+  }catch(e){alert('保存失败：'+e.message)}
+}
+function bulletinClear(){
+  if(!confirm('确定清空黑板报内容？'))return;
+  document.getElementById('bulletinText').value='';
+  bulletinSave();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 — 日语动词练习</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   Design Tokens — Apple HIG
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --bg:            #f5f5f7;
+  --bg-card:       rgba(255,255,255,0.72);
+  --bg-input:      #f0f0f2;
+  --text:          #1d1d1f;
+  --text-secondary:#86868b;
+  --text-tertiary: #aeaeb2;
+  --accent:        #007AFF;
+  --accent-hover:  #0066d6;
+  --accent-light:  rgba(0,122,255,0.08);
+  --border:        rgba(0,0,0,0.06);
+  --border-focus:  rgba(0,122,255,0.4);
+  --shadow:        0 8px 40px rgba(0,0,0,0.06);
+  --success:       #34C759;
+  --error:         #FF3B30;
+  --radius:        20px;
+  --radius-sm:     12px;
+  --font:          -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+}
+[data-theme="dark"] {
+  --bg:            #000000;
+  --bg-card:       rgba(28,28,30,0.72);
+  --bg-input:      #2c2c2e;
+  --text:          #f5f5f7;
+  --text-secondary:#98989d;
+  --text-tertiary: #6e6e73;
+  --accent:        #0A84FF;
+  --accent-hover:  #409CFF;
+  --accent-light:  rgba(10,132,255,0.12);
+  --border:        rgba(255,255,255,0.08);
+  --border-focus:  rgba(10,132,255,0.4);
+  --shadow:        0 8px 40px rgba(0,0,0,0.4);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-family:var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{
+  background:var(--bg); color:var(--text);
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  transition:background .3s;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Theme Toggle
+   ═══════════════════════════════════════════════════════════ */
+.theme-toggle{
+  position:fixed; top:20px; right:20px; z-index:10;
+  width:40px; height:40px; border-radius:50%;
+  background:var(--bg-card); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border:1px solid var(--border); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; color:var(--text); transition:all .25s;
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.theme-toggle:hover{transform:scale(1.06)}
+.theme-toggle i{width:20px;height:20px}
+
+/* Lucide icons */
+.lucide{width:1.2em;height:1.2em;vertical-align:-.2em;stroke-width:2}
+i[data-lucide]{display:inline-flex;align-items:center}
+
+/* ═══════════════════════════════════════════════════════════
+   Card
+   ═══════════════════════════════════════════════════════════ */
+.login-card{
+  width:100%; max-width:400px; margin:20px;
+  background:var(--bg-card);
+  backdrop-filter:saturate(180%) blur(30px);
+  -webkit-backdrop-filter:saturate(180%) blur(30px);
+  border:1px solid var(--border); border-radius:var(--radius);
+  padding:44px 36px 36px; box-shadow:var(--shadow);
+  animation:appear .5s cubic-bezier(.22,.61,.36,1);
+}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+.login-card h1{
+  font-size:32px; font-weight:700; letter-spacing:-.02em;
+  text-align:center; margin-bottom:4px;
+}
+.login-card .sub{
+  text-align:center; font-size:15px; color:var(--text-secondary);
+  margin-bottom:32px; line-height:1.4;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Tabs
+   ═══════════════════════════════════════════════════════════ */
+.tabs{
+  display:flex; background:var(--bg-input); border-radius:10px;
+  padding:3px; margin-bottom:28px;
+}
+.tab{
+  flex:1; text-align:center; padding:10px 0; font-size:14px; font-weight:600;
+  border-radius:8px; cursor:pointer; transition:all .25s;
+  color:var(--text-secondary);
+}
+.tab.active{
+  background:var(--bg-card); color:var(--text);
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Form
+   ═══════════════════════════════════════════════════════════ */
+.field{margin-bottom:20px}
+.field label{
+  display:block; font-size:13px; font-weight:600;
+  color:var(--text-secondary); margin-bottom:6px; letter-spacing:-.01em;
+}
+.field input{
+  width:100%; padding:14px 16px; font-size:16px; font-family:var(--font);
+  background:var(--bg-input); border:1.5px solid transparent;
+  border-radius:var(--radius-sm); color:var(--text);
+  outline:none; transition:all .2s;
+}
+.field input:focus{
+  background:var(--bg-card); border-color:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-light);
+}
+.field input::placeholder{color:var(--text-tertiary)}
+
+.btn{
+  width:100%; padding:14px; font-size:17px; font-weight:600;
+  font-family:var(--font); border:none; border-radius:var(--radius-sm);
+  background:var(--accent); color:#fff; cursor:pointer;
+  transition:all .2s; letter-spacing:-.01em;
+}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;transform:none}
+
+/* ═══════════════════════════════════════════════════════════
+   Messages
+   ═══════════════════════════════════════════════════════════ */
+.msg{
+  padding:12px 16px; border-radius:var(--radius-sm);
+  font-size:14px; margin-bottom:20px; display:none;
+}
+.msg.error{
+  display:block; background:rgba(255,59,48,.08); color:var(--error);
+}
+.msg.success{
+  display:block; background:rgba(52,199,89,.08); color:var(--success);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Spinner
+   ═══════════════════════════════════════════════════════════ */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{
+  display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.25);
+  border-top-color:#fff; border-radius:50%; animation:spin .6s linear infinite;
+  vertical-align:middle; margin-right:6px;
+}
+
+@media(max-width:440px){
+  .login-card{padding:32px 24px 28px}
+  .login-card h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式" id="themeBtn"><i data-lucide="sun"></i></button>
+
+<div class="login-card">
+  <h1>日本語動詞練習</h1>
+  <p class="sub">掌握动词分类与变形，AI 为你出题并纠错</p>
+
+  <div class="msg error" id="msgErr"></div>
+  <div class="msg success" id="msgOk"></div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('login')" id="tLogin">登录</div>
+    <div class="tab" onclick="switchTab('register')" id="tRegister">注册</div>
+  </div>
+
+  <form id="fLogin" onsubmit="doLogin(event)">
+    <div class="field"><label>用户名</label><input id="lu" placeholder="输入用户名" autocomplete="username" required></div>
+    <div class="field"><label>密码</label><input type="password" id="lp" placeholder="输入密码" autocomplete="current-password" required></div>
+    <button class="btn" id="btnLogin" type="submit">登录</button>
+  </form>
+
+  <form id="fRegister" style="display:none" onsubmit="doRegister(event)">
+    <div class="field"><label>用户名</label><input id="ru" placeholder="2–50 个字符" autocomplete="username" required></div>
+    <div class="field"><label>密码</label><input type="password" id="rp" placeholder="至少 6 位" autocomplete="new-password" required></div>
+    <div class="field"><label>确认密码</label><input type="password" id="rp2" placeholder="再次输入密码" autocomplete="new-password" required></div>
+    <button class="btn" id="btnReg" type="submit">注册</button>
+  </form>
+</div>
+
+<script>
+// ── Theme ──────────────────────────────────────────────────
+(function(){const t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);updateIcon()})()
+function toggleTheme(){const c=document.documentElement.getAttribute('data-theme');const n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);updateIcon()}
+function updateIcon(){const t=document.documentElement.getAttribute('data-theme');const i=document.getElementById('themeBtn').querySelector('i');if(i)i.setAttribute('data-lucide',t==='dark'?'moon':'sun');lucide.createIcons()}
+
+// ── Tabs ──────────────────────────────────────────────────
+function switchTab(m){
+  document.getElementById('tLogin').classList.toggle('active',m==='login')
+  document.getElementById('tRegister').classList.toggle('active',m==='register')
+  document.getElementById('fLogin').style.display=m==='login'?'':'none'
+  document.getElementById('fRegister').style.display=m==='register'?'':'none'
+  hideMsg()
+}
+function show(t,m){const e=document.getElementById(t==='error'?'msgErr':'msgOk');e.textContent=m;e.className='msg '+t;e.style.display='block'}
+function hideMsg(){document.getElementById('msgErr').style.display='none';document.getElementById('msgOk').style.display='none'}
+
+// ── Login ─────────────────────────────────────────────────
+async function doLogin(e){
+  e.preventDefault();hideMsg()
+  const b=document.getElementById('btnLogin');b.disabled=true;b.innerHTML='<span class="spinner"></span>登录中…'
+  try{
+    const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('lu').value.trim(),password:document.getElementById('lp').value})})
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'登录失败')
+    window.location.href='/'
+  }catch(err){show('error',err.message);b.disabled=false;b.textContent='登录'}
+}
+
+// ── Register ──────────────────────────────────────────────
+async function doRegister(e){
+  e.preventDefault();hideMsg()
+  const u=document.getElementById('ru').value.trim(),p=document.getElementById('rp').value,p2=document.getElementById('rp2').value
+  if(p!==p2){show('error','两次密码不一致');return}
+  if(p.length<6){show('error','密码至少 6 位');return}
+  const b=document.getElementById('btnReg');b.disabled=true;b.innerHTML='<span class="spinner"></span>注册中…'
+  try{
+    const r=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})})
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'注册失败')
+    show('success','注册成功，正在跳转…');setTimeout(()=>{window.location.href='/'},800)
+  }catch(err){show('error',err.message);b.disabled=false;b.textContent='注册'}
+}
+</script>
+</body>
+</html>

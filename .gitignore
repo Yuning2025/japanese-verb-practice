@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+*.egg
+
+# Virtual environment
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database (SQLite)
+data/*.db
+
+# Session / cache
+.codewhale/
+.claude/
+.deepseek/
+
+# Temporary scripts
+fix_*.py
