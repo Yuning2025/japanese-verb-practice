@@ -193,6 +193,36 @@ def save_errors_from_conjugation(result: dict):
         pass
 
 
+def save_errors_from_table(result: dict, blanks: list, user_answers: dict):
+    """从填表批改结果中提取错题并保存到错题本"""
+    try:
+        user_id = session.get("user_id")
+        if not user_id:
+            return
+        rl = ["ない形","ます形","原形判断","原形+名词","命令形","ば形","う/よう形","て形/た形"]
+        cl = ["五段动词","上下段动词","カ变动词","サ变动词"]
+        for r_item in result.get("results", []):
+            if not r_item.get("is_correct"):
+                row = r_item.get("row", 0)
+                col = r_item.get("col", 0)
+                row_label = rl[row] if row < len(rl) else f"行{row}"
+                col_label = cl[col] if col < len(cl) else f"列{col}"
+                database.save_error_item(
+                    user_id=user_id,
+                    practice_type="table",
+                    verb=f"{row_label}×{col_label}",
+                    reading="",
+                    meaning="",
+                    verb_type="",
+                    form_name=f"{row_label}·{col_label}",
+                    correct_answer=r_item.get("correct_answer", ""),
+                    user_answer=r_item.get("student_answer", ""),
+                    correction=r_item.get("correction", ""),
+                )
+    except Exception:
+        pass
+
+
 # ════════════════════════════════════════════════════════════
 #  页面路由
 # ════════════════════════════════════════════════════════════
@@ -294,7 +324,49 @@ def api_me():
         "logged_in": True,
         "username": user["username"],
         "has_api_key": bool(user.get("api_key", "")),
+        "avatar": user.get("avatar", ""),
     })
+
+
+@app.route("/api/auth/change-password", methods=["POST"])
+@api_login_required
+def api_change_password():
+    """修改密码"""
+    body = request.get_json(silent=True)
+    if body is None:
+        return jsonify({"error": "请求格式错误"}), 400
+    old_pw = (body.get("old_password") or "").strip()
+    new_pw = (body.get("new_password") or "").strip()
+
+    if not old_pw or not new_pw:
+        return jsonify({"error": "新旧密码不能为空"}), 400
+    if len(new_pw) < 6:
+        return jsonify({"error": "新密码至少6位"}), 400
+
+    user = database.get_user_by_id(session["user_id"])
+    if not user or not check_password_hash(user["password_hash"], old_pw):
+        return jsonify({"error": "旧密码错误"}), 401
+
+    new_hash = generate_password_hash(new_pw, method="pbkdf2:sha256")
+    database.update_password(session["user_id"], new_hash)
+    return jsonify({"ok": True})
+
+
+@app.route("/api/auth/avatar", methods=["POST"])
+@api_login_required
+def api_avatar():
+    """上传头像（base64 data URL）"""
+    body = request.get_json(silent=True)
+    if body is None:
+        return jsonify({"error": "请求格式错误"}), 400
+    avatar = (body.get("avatar") or "").strip()
+    if not avatar:
+        return jsonify({"error": "头像数据不能为空"}), 400
+    # 限制大小：约200KB base64
+    if len(avatar) > 300000:
+        return jsonify({"error": "头像图片过大，请使用200KB以内图片"}), 400
+    database.update_avatar(session["user_id"], avatar)
+    return jsonify({"ok": True})
 
 
 @app.route("/api/auth/api-key", methods=["PUT"])
@@ -364,7 +436,7 @@ def api_error_book_review():
     if not error_id:
         return jsonify({"error": "缺少 error_id"}), 400
     database.update_error_review(error_id, is_correct)
-    database.checkin_today(session["user_id"])
+    database.checkin_today(session["user_id"], "review")
     return jsonify({"ok": True})
 
 
@@ -402,8 +474,8 @@ def api_memory_curve():
 @app.route("/api/daily-stats", methods=["GET"])
 @api_login_required
 def api_daily_stats():
-    """获取每日打卡统计"""
-    days = request.args.get("days", 30, type=int)
+    """获取每日打卡统计（汇总所有练习类型）"""
+    days = request.args.get("days", 380, type=int)
     stats = database.get_daily_stats(session["user_id"], days)
     return jsonify({"stats": stats})
 
@@ -453,7 +525,7 @@ def check_classification():
         )
         save_record("classification", result)
         save_errors_from_classification(result)
-        database.checkin_today(session["user_id"])
+        database.checkin_today(session["user_id"], "classification")
         return jsonify(result)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -500,7 +572,7 @@ def check_conjugation():
         )
         save_record("conjugation", result)
         save_errors_from_conjugation(result)
-        database.checkin_today(session["user_id"])
+        database.checkin_today(session["user_id"], "conjugation")
         return jsonify(result)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -527,8 +599,60 @@ def check_table():
             temperature=0.2,
             max_tokens=4096,
         )
-        database.checkin_today(session["user_id"])
+        save_record("table", result)
+        save_errors_from_table(result, blanks, user_answers)
+        database.checkin_today(session["user_id"], "table")
         return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# ════════════════════════════════════════════════════════════
+#  十四字尾练习 API
+# ════════════════════════════════════════════════════════════
+
+@app.route("/api/submit-ending", methods=["POST"])
+@api_login_required
+def submit_ending():
+    """提交十四字尾练习结果，保存错题"""
+    try:
+        body = request.get_json()
+        results = body.get("results", [])
+        if not results:
+            return jsonify({"error": "缺少练习结果"}), 400
+
+        total = len(results)
+        correct = sum(1 for r in results if r.get("is_correct"))
+        wrong = total - correct
+        score = f"{round(correct / total * 100)}分" if total > 0 else "0分"
+
+        summary = {
+            "total": total,
+            "correct_count": correct,
+            "wrong_count": wrong,
+            "score": score,
+            "comment": ""
+        }
+        save_record("ending", {"summary": summary})
+
+        user_id = session.get("user_id")
+        for r in results:
+            if not r.get("is_correct") and user_id:
+                database.save_error_item(
+                    user_id=user_id,
+                    practice_type="ending",
+                    verb=r.get("kana", ""),
+                    reading="",
+                    meaning="",
+                    verb_type="",
+                    form_name=r.get("meaning", ""),
+                    correct_answer=r.get("kana", ""),
+                    user_answer=r.get("user_answer", ""),
+                    correction="",
+                )
+
+        database.checkin_today(session["user_id"], "ending")
+        return jsonify({"ok": True, "summary": summary})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

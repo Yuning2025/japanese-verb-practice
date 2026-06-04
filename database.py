@@ -85,13 +85,14 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_error_user
             ON error_book(user_id, deleted, next_review);
 
-        -- 每日打卡
+        -- 每日打卡（v2: practice_type 维度）
         CREATE TABLE IF NOT EXISTS daily_checkin (
             id              INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id         INTEGER NOT NULL REFERENCES users(id),
             checkin_date    DATE NOT NULL,
+            practice_type   TEXT NOT NULL DEFAULT '',
             practice_count  INTEGER DEFAULT 1,
-            UNIQUE(user_id, checkin_date)
+            UNIQUE(user_id, checkin_date, practice_type)
         );
     """)
     conn.execute("""
@@ -106,6 +107,36 @@ def init_db():
         conn.execute("ALTER TABLE error_book ADD COLUMN error_count INTEGER DEFAULT 1")
     except sqlite3.OperationalError:
         pass
+
+    # 兼容旧表：添加 avatar 列
+    try:
+        conn.execute("ALTER TABLE users ADD COLUMN avatar TEXT DEFAULT ''")
+    except sqlite3.OperationalError:
+        pass
+
+    # 迁移 daily_checkin：增加 practice_type 维度
+    cur = conn.execute("PRAGMA table_info(daily_checkin)")
+    has_practice_type = any(row[1] == 'practice_type' for row in cur.fetchall())
+    if not has_practice_type:
+        conn.execute("BEGIN TRANSACTION")
+        conn.execute("""
+            CREATE TABLE daily_checkin_new (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id         INTEGER NOT NULL REFERENCES users(id),
+                checkin_date    DATE NOT NULL,
+                practice_type   TEXT NOT NULL DEFAULT '',
+                practice_count  INTEGER DEFAULT 1,
+                UNIQUE(user_id, checkin_date, practice_type)
+            )
+        """)
+        conn.execute("""
+            INSERT INTO daily_checkin_new (id, user_id, checkin_date, practice_count)
+            SELECT id, user_id, checkin_date, practice_count FROM daily_checkin
+        """)
+        conn.execute("DROP TABLE daily_checkin")
+        conn.execute("ALTER TABLE daily_checkin_new RENAME TO daily_checkin")
+        conn.execute("COMMIT")
+
     conn.commit()
     conn.close()
 
@@ -153,6 +184,20 @@ def update_last_login(user_id: int):
 def update_api_key(user_id: int, api_key: str):
     conn = get_conn()
     conn.execute("UPDATE users SET api_key = ? WHERE id = ?", (api_key, user_id))
+    conn.commit()
+    conn.close()
+
+
+def update_password(user_id: int, password_hash: str):
+    conn = get_conn()
+    conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (password_hash, user_id))
+    conn.commit()
+    conn.close()
+
+
+def update_avatar(user_id: int, avatar: str):
+    conn = get_conn()
+    conn.execute("UPDATE users SET avatar = ? WHERE id = ?", (avatar, user_id))
     conn.commit()
     conn.close()
 
@@ -376,26 +421,28 @@ def get_memory_curve(user_id: int) -> Dict:
     return curve
 
 
-def checkin_today(user_id: int):
-    """今日打卡（幂等）"""
+def checkin_today(user_id: int, practice_type: str = ""):
+    """今日打卡（幂等，按练习类型独立计数）"""
     conn = get_conn()
     conn.execute(
-        """INSERT INTO daily_checkin (user_id, checkin_date, practice_count)
-           VALUES (?, date('now'), 1)
-           ON CONFLICT(user_id, checkin_date)
+        """INSERT INTO daily_checkin (user_id, checkin_date, practice_type, practice_count)
+           VALUES (?, date('now'), ?, 1)
+           ON CONFLICT(user_id, checkin_date, practice_type)
            DO UPDATE SET practice_count = practice_count + 1""",
-        (user_id,),
+        (user_id, practice_type),
     )
     conn.commit()
     conn.close()
 
 
 def get_daily_stats(user_id: int, days: int = 30) -> List[Dict]:
-    """获取最近 N 天的打卡记录"""
+    """获取最近 N 天的打卡记录（汇总所有练习类型）"""
     conn = get_conn()
     rows = conn.execute(
-        """SELECT checkin_date, practice_count FROM daily_checkin
+        """SELECT checkin_date, SUM(practice_count) as practice_count
+           FROM daily_checkin
            WHERE user_id=? AND checkin_date >= date('now', ?)
+           GROUP BY checkin_date
            ORDER BY checkin_date ASC""",
         (user_id, f"-{days} days"),
     ).fetchall()

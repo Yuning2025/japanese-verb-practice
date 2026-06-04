@@ -34,7 +34,8 @@
   --radius:        18px;
   --radius-sm:     12px;
   --radius-xs:     8px;
-  --font: -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+  --font: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","SF Pro Display","SF Pro Text","Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+  --font-jp: "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
 }
 [data-theme="dark"] {
   --bg:            #000000;
@@ -81,18 +82,31 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:backgrou
   color:var(--text);text-decoration:none;
 }
 .nav-spacer{flex:1}
-.nav-text{font-size:13px;color:var(--text-secondary)}
+.nav-text{font-size:13px;color:var(--text-secondary);white-space:nowrap;flex-shrink:0}
 .nav-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
 .nav-dot.on{background:var(--success)}
 .nav-dot.off{background:var(--warning)}
 .nav-btn{
-  padding:6px 14px;font-size:13px;font-weight:500;font-family:var(--font);
+  padding:7px 16px;font-size:14px;font-weight:500;font-family:var(--font);
   border-radius:100px;border:1px solid var(--border);
   background:var(--bg-card);color:var(--text);
   cursor:pointer;transition:all .2s;
-  white-space:nowrap;
+  white-space:nowrap;flex-shrink:0;
 }
 .nav-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.nav-btn-eb{background:var(--warning-bg);border-color:rgba(255,149,0,.25);color:var(--warning);font-weight:700;letter-spacing:.02em}
+.nav-btn-eb:hover{background:rgba(255,149,0,.16);border-color:rgba(255,149,0,.4)}
+.nav-btn-eb .lucide{color:var(--warning)}
+.nav-btn-eb #nEbBadge{display:inline-block;background:var(--error);color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;min-width:20px;text-align:center}
+.nav-avatar-btn{
+  width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--bg-input);cursor:pointer;overflow:hidden;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:border .2s;flex-shrink:0;
+}
+.nav-avatar-btn:hover{border-color:var(--accent)}
+.nav-avatar-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nav-avatar-btn .lucide{color:var(--text-tertiary);width:16px;height:16px}
 .theme-btn{
   width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
   background:var(--bg-card);cursor:pointer;font-size:16px;
@@ -188,6 +202,18 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:backgrou
 .modal-btns .btn-save{background:var(--accent);color:#fff}
 .modal-btns .btn-save:hover{background:var(--accent-hover)}
 
+/* 个人中心 */
+.profile-avatar-area{text-align:center;margin-bottom:4px}
+.profile-avatar{
+  width:88px;height:88px;border-radius:50%;border:2px solid var(--border);
+  margin:0 auto;cursor:pointer;overflow:hidden;position:relative;
+  background:var(--bg-input);display:flex;align-items:center;justify-content:center;
+  transition:border .2s;
+}
+.profile-avatar:hover{border-color:var(--accent)}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-avatar .lucide{color:var(--text-tertiary);width:28px;height:28px}
+
 /* ═══════════════════════════════════════════════════════════
    Alerts
    ═══════════════════════════════════════════════════════════ */
@@ -201,12 +227,12 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:backgrou
 /* ═══════════════════════════════════════════════════════════
    Tabs
    ═══════════════════════════════════════════════════════════ */
-.tabs-bar{display:flex;gap:8px;margin-bottom:28px}
+.tabs-bar{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
 .tab-btn{
-  flex:1;padding:14px;text-align:center;font-size:15px;font-weight:600;
+  flex:0 1 auto;padding:12px 20px;text-align:center;font-size:15px;font-weight:600;
   background:var(--bg-card);border:1px solid var(--border);
   border-radius:var(--radius-sm);cursor:pointer;color:var(--text-secondary);
-  transition:all .2s;font-family:var(--font);
+  transition:all .2s;font-family:var(--font);white-space:nowrap;
 }
 .tab-btn:hover{color:var(--text)}
 .tab-btn.active{
@@ -577,6 +603,48 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:backgrou
   .slide-card .sc-verb{font-size:32px}
 }
 
+/* ═══════════════════════════════════════════════════════════
+   十四字尾练习
+   ═══════════════════════════════════════════════════════════ */
+.end-card-container{
+  position:relative;overflow:hidden;margin-bottom:24px;
+}
+.end-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:40px 28px;
+  text-align:center;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .35s;
+}
+.end-card.anim-out{transform:translateX(-30%);opacity:0}
+.end-card.anim-in{animation:slideIn .35s cubic-bezier(.4,0,.2,1)}
+.end-meaning{
+  font-size:42px;font-weight:800;letter-spacing:.04em;
+  margin-bottom:8px;color:var(--text);
+}
+.end-hint{font-size:14px;color:var(--text-secondary)}
+.end-options{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:8px;margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto;
+}
+.end-opt{
+  padding:14px 8px;text-align:center;font-size:20px;font-weight:700;
+  background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;
+  color:var(--text);font-family:var(--font);
+  transition:all .15s;user-select:none;
+}
+.end-opt:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-2px)}
+.end-opt:active{transform:scale(.95)}
+.end-opt.used{opacity:.25;pointer-events:none;border-style:dashed;transform:none}
+.end-opt.flash-ok{background:var(--success-bg);border-color:var(--success);animation:flashOk .5s}
+.end-opt.flash-err{background:var(--error-bg);border-color:var(--error);animation:flashErr .5s}
+@keyframes flashOk{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes flashErr{0%,20%,100%{transform:translateX(0)}40%{transform:translateX(-6px)}60%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+@media(max-width:640px){
+  .end-options{grid-template-columns:repeat(4,1fr)}
+  .end-meaning{font-size:32px}
+  .end-card{padding:28px 18px}
+}
+
 /* GitHub-style contribution grid */
 :root{
   --gh-0:#ebedf0;--gh-1:#9be9a8;--gh-2:#40c463;--gh-3:#30a14e;--gh-4:#216e39;
@@ -672,6 +740,11 @@ i[data-lucide].lucide-warn{color:var(--warning)}
   <div class="nav-inner">
     <span class="nav-logo">日本語動詞練習</span>
     <span class="nav-spacer"></span>
+    <button class="nav-btn nav-btn-eb" onclick="switchTab('eb')" id="nEb"><i data-lucide="book-open" class="lucide-sm"></i> 错题复习 <span id="nEbBadge" style="display:none">0</span></button>
+    <button class="nav-avatar-btn" onclick="openProfile()" id="nProfile" title="个人中心">
+      <i data-lucide="user" class="lucide-sm" id="navAvatarIcon"></i>
+      <img id="navAvatarImg" style="display:none" alt="">
+    </button>
     <span class="nav-text" id="nUser">—</span>
     <span class="nav-text" id="nStatus">
       <span class="nav-dot off" id="nDot"></span><span id="nStxt">未配置</span>
@@ -700,21 +773,50 @@ i[data-lucide].lucide-warn{color:var(--warning)}
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
+     Profile Modal
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal" style="max-width:420px">
+    <h3>个人中心</h3>
+    <div class="profile-avatar-area">
+      <div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('avatarInput').click()">
+        <i data-lucide="camera" class="lucide-sm" id="avatarPlaceholder"></i>
+        <img id="avatarImg" style="display:none" alt="头像">
+      </div>
+      <input type="file" id="avatarInput" accept="image/*" onchange="previewAvatar(this)" style="display:none">
+      <p class="hint" style="text-align:center;margin-top:8px">点击头像选择图片</p>
+      <button class="btn btn-primary" id="btnSaveAvatar" onclick="saveAvatar()" style="display:none;margin-top:10px;padding:8px 20px;font-size:13px;border-radius:100px">保存头像</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
+    <p style="font-size:14px;font-weight:700;margin-bottom:12px">修改密码</p>
+    <input type="password" id="oldPw" placeholder="旧密码" autocomplete="current-password">
+    <input type="password" id="newPw" placeholder="新密码（至少6位）" autocomplete="new-password">
+    <input type="password" id="newPw2" placeholder="确认新密码" autocomplete="new-password">
+    <div class="modal-msg error" id="profErr"></div>
+    <div class="modal-msg success" id="profOk"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeProfile()">关闭</button>
+      <button class="btn btn-primary" onclick="savePassword()" style="padding:10px 22px;font-size:14px;border-radius:100px">修改密码</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
      Content
      ═══════════════════════════════════════════════════════ -->
 <div class="wrap"><div class="main-col">
 
 
-  <div class="alert warn" id="alertNoKey">请先点击导航栏「设置 API」配置你的 DeepSeek API Key。</div>
+  <div class="alert warn" id="alertNoKey" style="display:none">请先点击导航栏「设置 API」配置你的 DeepSeek API Key。</div>
   <div class="alert error" id="alertErr"></div>
 
   <!-- Tabs -->
   <div class="tabs-bar">
     <button class="tab-btn active" onclick="switchTab('cls')" id="tCls"><i data-lucide="list-checks" class="lucide-sm"></i> 动词分类判断</button>
     <button class="tab-btn" onclick="switchTab('cj')" id="tCj"><i data-lucide="pencil" class="lucide-sm"></i> 动词变化练习</button>
-    <button class="tab-btn" onclick="switchTab('eb')" id="tEb"><i data-lucide="book-open" class="lucide-sm"></i> 错题复习</button>
     <button class="tab-btn" onclick="switchTab('tb')" id="tTb"><i data-lucide="table" class="lucide-sm"></i> 填表背诵</button>
     <button class="tab-btn" onclick="switchTab('tj')" id="tTj">☯ 太极句型</button>
+    <button class="tab-btn" onclick="switchTab('end')" id="tEnd"><i data-lucide="type" class="lucide-sm"></i> 十四字尾</button>
   </div>
 
   <!-- ═══════════════════════════════════════════════════
@@ -873,7 +975,7 @@ i[data-lucide].lucide-warn{color:var(--warning)}
         <div style="color:var(--text-tertiary);font-size:13px">加载中…</div>
       </div>
       <div style="margin-top:14px">
-        <span style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;display:block">练习打卡（近一年）</span>
+        <span style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;display:block">练习打卡（近一年·每日汇总）</span>
         <div class="gh-wrap">
           <div class="gh-inner">
             <div class="gh-weeks" id="ghWeeks"></div>
@@ -903,6 +1005,8 @@ i[data-lucide].lucide-warn{color:var(--warning)}
         <span class="eb-pill active" onclick="ebFilter('')" id="ebAll">全部</span>
         <span class="eb-pill" onclick="ebFilter('classification')" id="ebCls">分类</span>
         <span class="eb-pill" onclick="ebFilter('conjugation')" id="ebCj">变化</span>
+        <span class="eb-pill" onclick="ebFilter('ending')" id="ebEnd">字尾</span>
+        <span class="eb-pill" onclick="ebFilter('table')" id="ebTb">填表</span>
       </span>
     </div>
 
@@ -951,6 +1055,34 @@ i[data-lucide].lucide-warn{color:var(--warning)}
     <div class="tj-reset" id="tjReset"><button onclick="resetTaiji()">↺ 返回太极</button></div>
   </div>
 
+  <!-- ═══════════════════════════════════════════════════
+       十四字尾（反向卡片）
+       ═══════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="panelEnd">
+    <div id="endStart" class="empty">
+      <p>每次 <strong>14 个词尾</strong>，根据日语含义选择正确的假名</p>
+      <p class="dim">か · た · ば · て · ぬ · ず · う · ます · です · れる · せる · ない · まい · ません</p>
+      <button class="btn-start" onclick="startEnd()">开始练习</button>
+    </div>
+    <div id="endEx" style="display:none">
+      <div class="end-card-container">
+        <div class="end-card" id="endCard">
+          <div class="end-meaning" id="endMeaning"></div>
+          <div class="end-hint">选择对应的词尾假名</div>
+        </div>
+      </div>
+      <div class="end-options" id="endOptions"></div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="endProgressFill" style="width:0%"></div></div>
+        <div class="progress-text" id="endProgressText">0 / 14</div>
+      </div>
+    </div>
+    <div id="endResults"></div>
+    <div id="endAgain" style="display:none;text-align:center;margin-top:20px">
+      <button class="btn btn-ghost" onclick="restartEnd()">再来一组</button>
+    </div>
+  </div>
+
   <!-- History -->
   <div class="hist-toggle">
     <button class="btn btn-ghost" onclick="toggleHist()" style="font-size:14px;padding:8px 20px">📊 练习记录</button>
@@ -989,15 +1121,18 @@ let hasKey=false;
     if(!d.logged_in){location.href='/login';return}
     document.getElementById('nUser').textContent=d.username;
     hasKey=d.has_api_key;updateStatus();
-    if(!hasKey)document.getElementById('alertNoKey').style.display='block';
     lucide.createIcons();
     loadHist();
+    loadMemCurve();
     loadBulletin();
+    // 加载头像
+    try{const r=await fetch('/api/auth/me');const d=await r.json();userAvatar=d.avatar||'';syncNavAvatar()}catch(e){}
   }catch(e){}
 })();
 function updateStatus(){
   document.getElementById('nDot').className='nav-dot '+(hasKey?'on':'off');
   document.getElementById('nStxt').textContent=hasKey?'已配置':'未配置';
+  document.getElementById('alertNoKey').style.display=hasKey?'none':'block';
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1017,7 +1152,7 @@ async function saveApiKey(){
   try{
     const r=await fetch('/api/auth/api-key',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:k})});
     const d=await r.json();if(!r.ok)throw new Error(d.error||'保存失败');
-    hasKey=true;updateStatus();document.getElementById('alertNoKey').style.display='none';document.getElementById('alertErr').style.display='none';
+    hasKey=true;updateStatus();document.getElementById('alertErr').style.display='none';
     mo.textContent='已保存';mo.className='modal-msg success';mo.style.display='block';
     setTimeout(closeSettings,1000);
   }catch(e){me.textContent=e.message;me.className='modal-msg error';me.style.display='block'}
@@ -1025,12 +1160,114 @@ async function saveApiKey(){
 async function doLogout(){await fetch('/api/auth/logout',{method:'POST'});location.href='/login'}
 
 // ═══════════════════════════════════════════════════════════
+//  Profile
+// ═══════════════════════════════════════════════════════════
+let userAvatar='',pendingAvatar='';
+
+async function openProfile(){
+  document.getElementById('profErr').style.display='none';
+  document.getElementById('profOk').style.display='none';
+  document.getElementById('oldPw').value='';
+  document.getElementById('newPw').value='';
+  document.getElementById('newPw2').value='';
+  document.getElementById('btnSaveAvatar').style.display='none';
+  pendingAvatar='';
+  try{
+    const r=await fetch('/api/auth/me');const d=await r.json();
+    userAvatar=d.avatar||'';
+    updateAvatarDisplay();
+  }catch(e){}
+  document.getElementById('profileModal').classList.add('show');
+  lucide.createIcons();
+}
+
+function closeProfile(){document.getElementById('profileModal').classList.remove('show')}
+
+function updateAvatarDisplay(){
+  const img=document.getElementById('avatarImg');
+  const ph=document.getElementById('avatarPlaceholder');
+  if(userAvatar){
+    img.src=userAvatar;img.style.display='block';ph.style.display='none';
+  }else{
+    img.style.display='none';ph.style.display='inline-flex';
+  }
+  syncNavAvatar();
+}
+
+function syncNavAvatar(){
+  const icon=document.getElementById('navAvatarIcon');
+  const img=document.getElementById('navAvatarImg');
+  if(userAvatar){
+    img.src=userAvatar;img.style.display='block';icon.style.display='none';
+  }else{
+    img.style.display='none';icon.style.display='inline-flex';
+  }
+}
+
+function previewAvatar(input){
+  const file=input.files[0];
+  if(!file)return;
+  if(file.size>200*1024){alert('图片大小不能超过200KB');return}
+  const reader=new FileReader();
+  reader.onload=function(){
+    pendingAvatar=reader.result;
+    const img=document.getElementById('avatarImg');
+    img.src=pendingAvatar;img.style.display='block';
+    document.getElementById('avatarPlaceholder').style.display='none';
+    document.getElementById('btnSaveAvatar').style.display='inline-block';
+    document.getElementById('profErr').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveAvatar(){
+  if(!pendingAvatar)return;
+  const err=document.getElementById('profErr'),ok=document.getElementById('profOk');
+  err.style.display='none';ok.style.display='none';
+  try{
+    const r=await fetch('/api/auth/avatar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({avatar:pendingAvatar})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||'上传失败');
+    userAvatar=pendingAvatar;pendingAvatar='';
+    document.getElementById('btnSaveAvatar').style.display='none';
+    updateAvatarDisplay();
+    ok.textContent='头像已保存';ok.className='modal-msg success';ok.style.display='block';
+  }catch(e){
+    err.textContent=e.message;err.className='modal-msg error';err.style.display='block';
+  }
+}
+
+async function savePassword(){
+  const oldPw=document.getElementById('oldPw').value.trim();
+  const newPw=document.getElementById('newPw').value.trim();
+  const newPw2=document.getElementById('newPw2').value.trim();
+  const err=document.getElementById('profErr'),ok=document.getElementById('profOk');
+  err.style.display='none';ok.style.display='none';
+
+  if(!oldPw||!newPw||!newPw2){err.textContent='请填写所有密码字段';err.className='modal-msg error';err.style.display='block';return}
+  if(newPw.length<6){err.textContent='新密码至少6位';err.className='modal-msg error';err.style.display='block';return}
+  if(newPw!==newPw2){err.textContent='两次输入的新密码不一致';err.className='modal-msg error';err.style.display='block';return}
+
+  try{
+    const r=await fetch('/api/auth/change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_password:oldPw,new_password:newPw})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||'修改失败');
+    ok.textContent='密码修改成功';ok.className='modal-msg success';ok.style.display='block';
+    document.getElementById('oldPw').value='';
+    document.getElementById('newPw').value='';
+    document.getElementById('newPw2').value='';
+  }catch(e){
+    err.textContent=e.message;err.className='modal-msg error';err.style.display='block';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
 //  Tabs
 // ═══════════════════════════════════════════════════════════
 function switchTab(t){
   document.getElementById('tCls').classList.toggle('active',t==='cls');
   document.getElementById('tCj').classList.toggle('active',t==='cj');
-  document.getElementById('tEb').classList.toggle('active',t==='eb');
+  document.getElementById('nEb').classList.toggle('nav-btn-eb-active',t==='eb');
   document.getElementById('tTb').classList.toggle('active',t==='tb');
   document.getElementById('panelCls').classList.toggle('active',t==='cls');
   document.getElementById('panelCj').classList.toggle('active',t==='cj');
@@ -1038,6 +1275,8 @@ function switchTab(t){
   document.getElementById('panelTb').classList.toggle('active',t==='tb');
   document.getElementById('tTj').classList.toggle('active',t==='tj');
   document.getElementById('panelTj').classList.toggle('active',t==='tj');
+  document.getElementById('tEnd').classList.toggle('active',t==='end');
+  document.getElementById('panelEnd').classList.toggle('active',t==='end');
   if(t==='eb')loadEbData();
   if(t==='tj'){initTaiji();resetTaiji();}
 }
@@ -1049,7 +1288,7 @@ async function api(u,b){
   const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
   const d=await r.json();
   if(!r.ok){
-    if(d.code==='NO_API_KEY'){hasKey=false;updateStatus();document.getElementById('alertNoKey').style.display='block'}
+    if(d.code==='NO_API_KEY'){hasKey=false;updateStatus()}
     throw new Error(d.error||`HTTP ${r.status}`)
   }
   return d;
@@ -1063,7 +1302,7 @@ function esc(s){const d=document.createElement('div');d.textContent=s;return d.i
 let cv=[],cr=null,clsAnswers={},clsIdx=0,clsAnim=false;
 
 async function startCls(){
-  if(!hasKey){document.getElementById('alertNoKey').style.display='block';return}
+  if(!hasKey){updateStatus();return}
   document.getElementById('alertErr').style.display='none';
   hide('clsStart','clsEx','clsResults','clsAgain');showL('clsLoad');
   try{
@@ -1181,7 +1420,7 @@ function restartCls(){
 let jv=[],jr=null;
 const FS=[['nai_form','ない形'],['masu_form','ます形'],['meirei_form','命令形'],['ba_form','ば形'],['you_form','う/よう形'],['te_form','て形'],['ta_form','た形']];
 async function startCj(){
-  if(!hasKey){document.getElementById('alertNoKey').style.display='block';return}
+  if(!hasKey){updateStatus();return}
   document.getElementById('alertErr').style.display='none';
   hide('cjStart','cjEx','cjResults','cjAgain');showL('cjLoad');
   try{
@@ -1232,7 +1471,7 @@ function restartCj(){jv=[];jr=null;hide('cjEx','cjResults','cjAgain');document.g
 // ═══════════════════════════════════════════════════════════
 async function loadHist(){
   try{const r=await fetch('/api/auth/records');const d=await r.json();if(!d.records||!d.records.length){document.getElementById('histList').innerHTML='<p style="color:var(--text-tertiary);font-size:13px;padding:8px 0">暂无记录</p>';return}
-    const m={classification:'<i data-lucide="list-checks" class="lucide-sm"></i> 分类',conjugation:'<i data-lucide="pencil" class="lucide-sm"></i> 变化'};
+    const m={classification:'<i data-lucide="list-checks" class="lucide-sm"></i> 分类',conjugation:'<i data-lucide="pencil" class="lucide-sm"></i> 变化',table:'<i data-lucide="table" class="lucide-sm"></i> 填表',ending:'<i data-lucide="type" class="lucide-sm"></i> 十四字尾'};
     document.getElementById('histList').innerHTML=d.records.map(r=>`<div class="hist-item"><span class="ht">${m[r.practice_type]||r.practice_type}</span><span class="hs">${esc(r.score||'--')}</span><span style="font-size:11px;color:var(--text-tertiary)">${r.correct}/${r.total}</span><span class="hm">${(r.created_at||'').replace('T',' ').substring(0,16)}</span></div>`).join('');
   lucide.createIcons();
   }catch(e){}
@@ -1246,6 +1485,130 @@ function hide(...ids){ids.forEach(id=>document.getElementById(id).style.display=
 function showB(...ids){ids.forEach(id=>document.getElementById(id).style.display='block')}
 function showL(id){document.getElementById(id).style.display='flex'}
 function hideL(id){document.getElementById(id).style.display='none'}
+
+// ═══════════════════════════════════════════════════════════
+//  十四字尾练习
+// ═══════════════════════════════════════════════════════════
+const ENDINGS=[
+  {kana:'か',meaning:'疑问'},
+  {kana:'た',meaning:'过去'},
+  {kana:'ば',meaning:'假定句中'},
+  {kana:'て',meaning:'中止句中'},
+  {kana:'ぬ',meaning:'文章否定'},
+  {kana:'ず',meaning:'文章否定'},
+  {kana:'う',meaning:'意念推量'},
+  {kana:'ます',meaning:'尊敬动词'},
+  {kana:'です',meaning:'尊敬'},
+  {kana:'れる',meaning:'被动'},
+  {kana:'せる',meaning:'使役'},
+  {kana:'ない',meaning:'常体否定'},
+  {kana:'まい',meaning:'否定推量'},
+  {kana:'ません',meaning:'尊敬否定'},
+];
+const ALL_KANA=['か','た','ば','て','ぬ','ず','う','ます','です','れる','せる','ない','まい','ません'];
+let endDeck=[],endIdx=0,endResults=[],endAnim=false;
+
+function startEnd(){
+  document.getElementById('alertErr').style.display='none';
+  endDeck=shuffleEnd([...ENDINGS]);
+  endIdx=0;endResults=[];endAnim=false;
+  hide('endStart','endResults','endAgain');
+  showB('endEx');
+  renderEndCard();
+}
+
+function shuffleEnd(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function renderEndCard(dir){
+  if(endIdx>=endDeck.length)return;
+  const item=endDeck[endIdx];
+  const card=document.getElementById('endCard');
+  const html=`<div class="end-meaning">${esc(item.meaning)}</div><div class="end-hint">第 ${endIdx+1} / 14 题 · 选择对应的词尾假名</div>`;
+
+  if(dir==='next'){
+    card.classList.add('anim-out');
+    setTimeout(()=>{card.innerHTML=html;card.classList.remove('anim-out');card.classList.add('anim-in');setTimeout(()=>card.classList.remove('anim-in'),350)},300);
+  }else{
+    card.innerHTML=html;
+  }
+
+  // 渲染选项按钮
+  const used=new Set(endResults.map(r=>r.kana));
+  document.getElementById('endOptions').innerHTML=ALL_KANA.map(k=>{
+    const cls='end-opt'+(used.has(k)?' used':'');
+    return `<button class="${cls}" onclick="answerEnd('${esc(k)}')" ${used.has(k)?'disabled':''}>${esc(k)}</button>`;
+  }).join('');
+
+  updateEndProgress();
+}
+
+function answerEnd(chosen){
+  if(endAnim||endIdx>=endDeck.length)return;
+  endAnim=true;
+  const item=endDeck[endIdx];
+  const isCorrect=chosen===item.kana;
+  endResults.push({kana:item.kana,meaning:item.meaning,user_answer:chosen,is_correct:isCorrect});
+
+  // 高亮所选按钮
+  const btns=document.querySelectorAll('.end-opt');
+  btns.forEach(b=>{
+    if(b.textContent.trim()===chosen){
+      b.classList.add(isCorrect?'flash-ok':'flash-err');
+    }
+  });
+
+  setTimeout(()=>{
+    endIdx++;
+    if(endIdx>=endDeck.length){
+      showEndResults();
+    }else{
+      renderEndCard('next');
+    }
+    endAnim=false;
+  },400);
+}
+
+function updateEndProgress(){
+  const done=endResults.length,total=endDeck.length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('endProgressFill').style.width=pct+'%';
+  document.getElementById('endProgressText').textContent=`已答 ${done} / ${total}`;
+}
+
+async function showEndResults(){
+  updateEndProgress();
+  hide('endEx');
+  const correct=endResults.filter(r=>r.is_correct).length;
+  const total=endResults.length;
+  const score=total?Math.round(correct/total*100):0;
+
+  // 提交到后端记录
+  try{
+    await api('/api/submit-ending',{results:endResults});
+    loadHist();
+  }catch(e){console.error('提交十四字尾失败:',e);showErr('提交练习记录失败: '+(e.message||'请检查网络'))}
+
+  document.getElementById('endResults').innerHTML=`
+    <div class="summary"><div class="score">${score}分</div><div class="detail">正确 ${correct} / ${total} · 错误 ${total-correct}</div></div>
+    <div class="verbs-grid">${endResults.map((r,i)=>{
+      const ok=r.is_correct;
+      return `<div class="vc ${ok?'correct':'wrong'}">
+        <div class="vt">${esc(r.meaning)}</div>
+        <div style="font-size:12px;margin-top:4px">你选：${esc(r.user_answer)}</div>
+        ${ok?'<span class="badge ok"><i data-lucide="check" class="lucide-sm lucide-ok"></i> 正确</span>':`<span class="badge err"><i data-lucide="x" class="lucide-sm lucide-err"></i> 正确：${esc(r.kana)}</span>`}
+      </div>`;
+    }).join('')}</div>`;
+  document.getElementById('endResults').style.display='block';
+  showB('endAgain');
+  lucide.createIcons();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartEnd(){
+  endDeck=[];endIdx=0;endResults=[];
+  hide('endEx','endResults','endAgain');
+  showB('endStart');
+}
 
 // ═══════════════════════════════════════════════════════════
 //  Error Book & Memory Curve
@@ -1266,6 +1629,9 @@ async function loadMemCurve(){
     }).join(''):'';
     document.getElementById('ebStats').textContent=`共 ${d.total||0} 题 · 待复习 ${d.due||0} 题`;
     document.getElementById('ebReviewBtn').innerHTML=d.due>0?`<i data-lucide="book-open-check" class="lucide-sm"></i> 复习待办（${d.due}题）`:'<i data-lucide="check-circle" class="lucide-sm lucide-ok"></i> 暂无待复习';
+    // 同步导航栏错题徽章
+    const badge=document.getElementById('nEbBadge');
+    if(d.due>0){badge.textContent=d.due;badge.style.display='inline-block'}else{badge.style.display='none'}
     lucide.createIcons();
   }catch(e){}
 }
@@ -1275,22 +1641,24 @@ async function loadCalendar(){
     const r=await fetch('/api/daily-stats?days=380');const d=await r.json();
     const counts={};(d.stats||[]).forEach(s=>{counts[s.checkin_date]=s.practice_count});
     const today=new Date();today.setHours(0,0,0,0);
-    // 从52周前的周日开始
-    const start=new Date(today);start.setDate(start.getDate()-start.getDay()-52*7);
+    const year=today.getFullYear();
+    const yearStart=new Date(year,0,1);
+    const start=new Date(yearStart);start.setDate(start.getDate()-start.getDay());
+    const yearEnd=new Date(year,11,31);
+    const totalDays=Math.ceil((yearEnd-start)/(1000*60*60*24))+1;
+    const totalWeeks=Math.ceil(totalDays/7);
 
-    // 周标签（仅周一三五）
     const weekLabels=['','一','','三','','五',''];
     document.getElementById('ghWeeks').innerHTML=weekLabels.map(l=>`<span>${l}</span>`).join('');
 
-    // 构建日期网格
     const cells=[];const months=[];
     let lastMonth=-1;const d2=new Date(start);
-    for(let i=0;i<53*7;i++){
+    for(let i=0;i<totalWeeks*7;i++){
       const ds=d2.toISOString().substring(0,10);
       const cnt=counts[ds]||0;
       let lvl=0;if(cnt>=4)lvl=4;else if(cnt>=3)lvl=3;else if(cnt>=2)lvl=2;else if(cnt>=1)lvl=1;
-      cells.push(`<div class="gh-cell" data-level="${lvl}" title="${ds}：${cnt||'无'}次练习" tabindex="-1"></div>`);
-      // 记录月份标签
+      const isFuture=d2>today||d2>yearEnd;
+      cells.push(`<div class="gh-cell" data-level="${isFuture?'0':lvl}" title="${ds}：${isFuture?'尚未到来':(cnt||'无')+'次练习'}" tabindex="-1"></div>`);
       const m=d2.getMonth();
       if(m!==lastMonth&&d2.getDate()<=7){
         months.push({col:Math.floor(i/7),label:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'][m]});
@@ -1300,7 +1668,7 @@ async function loadCalendar(){
     }
     document.getElementById('ghGrid').innerHTML=cells.join('');
     document.getElementById('ghMonths').innerHTML=months.map(m=>`<span style="left:${m.col*16}px">${m.label}</span>`).join('');
-  }catch(e){}
+  }catch(e){console.error('加载打卡日历失败:',e)}
 }
 
 function ebFilter(t){
@@ -1308,6 +1676,8 @@ function ebFilter(t){
   document.getElementById('ebAll').classList.toggle('active',t==='');
   document.getElementById('ebCls').classList.toggle('active',t==='classification');
   document.getElementById('ebCj').classList.toggle('active',t==='conjugation');
+  document.getElementById('ebEnd').classList.toggle('active',t==='ending');
+  document.getElementById('ebTb').classList.toggle('active',t==='table');
   loadEbList();
 }
 
@@ -1320,7 +1690,7 @@ async function loadEbList(){
       <div class="eb-item" id="ebi${e.id}" onclick="toggleEbDetail(${e.id})">
         <span class="ei-verb">${esc(e.verb)}</span>
         <span class="ei-reading">${esc(e.reading||'')}</span>
-        ${e.practice_type==='classification'?`<span class="ei-type">分类</span><span class="ei-wrong">你选：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`:`<span class="ei-type">变化·${esc(e.form_name||'')}</span><span class="ei-wrong">你写：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`}
+        ${e.practice_type==='classification'?`<span class="ei-type">分类</span><span class="ei-wrong">你选：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`:e.practice_type==='ending'?`<span class="ei-type">字尾·${esc(e.form_name||'')}</span><span class="ei-wrong">你选：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`:e.practice_type==='table'?`<span class="ei-type">填表·${esc(e.form_name||'')}</span><span class="ei-wrong">你写：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`:`<span class="ei-type">变化·${esc(e.form_name||'')}</span><span class="ei-wrong">你写：${esc(e.user_answer||'')}</span><span class="ei-correct">→ ${esc(e.correct_answer||'')}</span>`}
         ${(e.error_count||0)>1?`<span style="font-size:11px;color:var(--error);font-weight:700;background:var(--error-bg);padding:2px 7px;border-radius:100px" title="累计错误 ${e.error_count||1} 次"><i data-lucide="x" class="lucide-sm lucide-err"></i> ${e.error_count||1}</span>`:''}
         <span class="ei-stage">${['新增','1天后','3天后','7天后','15天后','30天后','已掌握'][e.review_stage]||''}</span>
         <span class="ei-del" onclick="event.stopPropagation();delEb(${e.id})"><i data-lucide="x"></i></span>
@@ -1445,7 +1815,7 @@ const TB_ANS=[
 let tbBlanks=[],tbResults=null;
 
 function startTb(){
-  if(!hasKey){document.getElementById('alertNoKey').style.display='block';return}
+  if(!hasKey){updateStatus();return}
   hide('tbStart','tbEx','tbResults');showB('tbStart');
   const all=[];for(let r=0;r<8;r++)for(let c=0;c<4;c++)all.push([r,c]);
   shuffle(all);const n=18+Math.floor(Math.random()*5);tbBlanks=all.slice(0,n);
